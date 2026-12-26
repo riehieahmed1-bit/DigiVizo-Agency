@@ -282,6 +282,11 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 ["Paiement selon votre configuration","Payment depending on your setup","الدفع حسب إعداداتك"],
 ["Gestion de la livraison","Delivery management","إدارة التوصيل"],
 ["Configuration de départ","Initial setup","الإعداد الأولي"],
+["Offre choisie","Chosen offer","العرض المختار"],
+["Choisissez une offre","Choose an offer","اختر عرضًا"],
+["Choisissez une offre.","Choose an offer.","اختر عرضًا."],
+["Choisir ce pack","Choose this package","اختر هذه الباقة"],
+["Ou sur WhatsApp","Or on WhatsApp","أو على واتساب"],
 ["Aller au contenu","Skip to content","الانتقال إلى المحتوى"],
 ["Menu","Menu","القائمة"],
 ["Services","Services","الخدمات"],
@@ -689,11 +694,12 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
     <div class="links"><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener">TikTok</a></div></div>
   <form class="form" data-table="project_requests" data-ok="Merci ! Votre demande est enregistrée. Nous vous recontactons rapidement." novalidate>
       <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label id="packField" hidden>Offre choisie<select name="pack" required disabled data-msg="Choisissez une offre."></select></label>
       <div class="row2"><label>Nom et prénom<input name="full_name" autocomplete="name" minlength="3" maxlength="120" required data-msg="Indiquez votre nom et prénom."></label>
       <label>Téléphone<input name="phone" type="tel" autocomplete="tel" pattern="[+0-9 ().\-]{8,25}" maxlength="25" required placeholder="+216" data-msg="Indiquez un numéro de téléphone valide."></label></div>
       <label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required data-msg="Indiquez une adresse e-mail valide."></label>
       <label>Nom du projet<input name="project_name" minlength="2" maxlength="160" required placeholder="Ex. : lancement de ma boutique en ligne" data-msg="Indiquez le nom du projet."></label>
-      <label><span>Message <small>(facultatif)</small></span><textarea name="message" maxlength="1000" placeholder="Vos besoins, votre budget ou vos délais"></textarea></label>
+      <label><span>Message <small>(facultatif)</small></span><textarea name="message" maxlength="880" placeholder="Vos besoins, votre budget ou vos délais"></textarea></label>
       <div class="cap"></div>
       <button class="btn" type="submit">Envoyer ma demande</button><p class="msg" role="status"></p>
   </form>
@@ -794,6 +800,8 @@ window.SUPABASE_CONFIG = {
         if (!el.checkValidity()) return bad(el, el.dataset.msg);
         row[el.name] = v || (el.tagName === 'SELECT' ? null : '');
       }
+      if (row.pack) row.message = 'Offre choisie : ' + row.pack + (row.message ? '\n\n' + row.message : ''); /* l'offre arrive en tête du message dans l'administration */
+      delete row.pack;
       var c = cap.check(); if (c) return bad(cap.input, c);
       if (!window.db) return say('Le formulaire n’est pas encore connecté. Appelez le 26 662 150 ou écrivez-nous sur WhatsApp.', true);
       btn.disabled = true; say('Envoi en cours…');
@@ -855,28 +863,42 @@ window.SUPABASE_CONFIG = {
       ['Visibilité', 'Pour publier souvent et rester présent en story.', 500, ['12 publications par mois', '8 visuels créés pour vous', 'Stories', 'Textes rédigés', 'Calendrier et programmation', 'Modération', 'Bilan chaque mois'], 1],
       ['Croissance', 'Pour ajouter la vidéo et décider avec des chiffres.', 650, ['16 publications par mois', '10 visuels créés pour vous', '1 vidéo courte', 'Stories', 'Textes et programmation', 'Modération', 'Analyse des résultats', 'Recommandations chaque mois']]] },
     { t: 'Création de contenu', per: 'à utiliser en 6 mois', from: 0, note: 'Un visuel coûte 25 crédits, une vidéo courte 100 crédits. Vous mélangez les deux comme vous voulez.', p: [
-      ['300 crédits', 'Pour une offre ou un lancement.', 456, ['12 visuels ou 3 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']],
-      ['600 crédits', 'Pour tenir plusieurs campagnes.', 912, ['24 visuels ou 6 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']],
-      ['1 000 crédits', 'Pour alimenter vos réseaux pendant des mois.', 1520, ['40 visuels ou 10 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']]] },
+      ['300 crédits', 'Pour une offre ou un lancement.', 500, ['12 visuels ou 3 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']],
+      ['600 crédits', 'Pour tenir plusieurs campagnes.', 1000, ['24 visuels ou 6 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']],
+      ['1 000 crédits', 'Pour alimenter vos réseaux pendant des mois.', 1500, ['40 visuels ou 10 vidéos', 'Formats pour chaque réseau', 'À vos couleurs et votre logo', 'Fichiers prêts à publier']]] },
     { t: 'Sites web', per: 'paiement unique', from: 1, note: 'Le prix final dépend du nombre de pages et des fonctions. Vous recevez un devis écrit avant tout travail.', p: [
       ['Site vitrine', 'Pour être trouvé et contacté.', 750, ['Jusqu’à 4 pages', 'Design personnalisé', 'Adapté au mobile et à la tablette', 'Formulaire de contact', 'Bouton WhatsApp', 'Liens vers vos réseaux', 'Mise en ligne']],
       ['Site business', 'Pour présenter plusieurs services et sortir sur Google.', 1200, ['Jusqu’à 7 pages', 'Design personnalisé', 'Adapté au mobile et à la tablette', 'Formulaire et WhatsApp', 'Google Maps', 'SEO de base', 'Liens vers vos réseaux', 'Mise en ligne'], 1],
       ['Boutique en ligne', 'Pour vendre et suivre vos commandes.', 1500, ['Catalogue et fiches produits', 'Panier et commandes', 'Paiement selon votre configuration', 'Gestion de la livraison', 'Adapté au mobile et à la tablette', 'WhatsApp', 'Configuration de départ', 'Mise en ligne']]] }];
   function money(n) { return String(n).replace(/(\d)(?=\d{3}$)/, '$1\u00a0') + '\u00a0DT'; }
+  function offer(c, p, t) { return t(p[0]) + ' (' + (c.from ? t('À partir de').toLowerCase() + ' ' : '') + (t === T && document.documentElement.lang === 'ar' ? '\u2066' + money(p[2]) + '\u2069' : money(p[2])) + (c.per === 'par mois' ? ' ' + t(c.per) : '') + ')'; }
+  function same(x) { return x; }
+  // Formulaire : les offres de la famille choisie, une seule réponse, obligatoire. La valeur envoyée reste en français.
+  var pf = $('packField'), ps = pf.querySelector('select'), pform = ps.form, fam = -1;
+  function field(v) {
+    var c = PK[fam]; ps.replaceChildren(new Option(T('Choisissez une offre'), ''));
+    c.p.forEach(function (p) { ps.add(new Option(offer(c, p, T), c.t + ', ' + offer(c, p, same))); }); ps.selectedIndex = v;
+  }
+  pform.addEventListener('reset', function () { fam = -1; pf.hidden = true; ps.disabled = true; ps.replaceChildren(); });
   var pc = 0;
   function packs(k) {
     var c = PK[pc = k];
     $('pt').innerHTML = PK.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === k) + '">' + x.t + '</button>'; }).join('');
-    $('pk').innerHTML = c.p.map(function (p) {
-      var full = T(c.t) + ', ' + T(p[0]) + ' (' + (c.from ? T('À partir de').toLowerCase() + ' ' : '') + money(p[2]) + ')';
+    $('pk').innerHTML = c.p.map(function (p, n) {
       return '<article class="pack' + (p[4] ? ' top1' : '') + '">' + (p[4] ? '<span class="tag">Notre conseil</span>' : '') + '<h3>' + p[0] + '</h3><p>' + p[1] + '</p><div class="price">' + (c.from ? '<i>À partir de</i>' : '') + '<b><bdi dir="ltr">' + money(p[2]) + '</bdi></b><i>' + c.per + '</i></div>' + ul(p[3]) +
-        '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/21626662150?text=' + encodeURIComponent(T('Bonjour DigiVizo, je suis intéressé(e) par le pack :') + ' ' + full) + '">Demander sur WhatsApp</a><a class="alt" href="#contact" data-pack="' + full + '">Ou par formulaire</a></article>';
+        '<a class="btn" href="#contact" data-pack="' + n + '">Choisir ce pack</a><a class="alt" target="_blank" rel="noopener" href="https://wa.me/21626662150?text=' + encodeURIComponent(T('Bonjour DigiVizo, je suis intéressé(e) par le pack :') + ' ' + T(c.t) + ', ' + offer(c, p, T)) + '">Ou sur WhatsApp</a></article>';
     }).join('');
     $('pn').textContent = c.note;
   }
   $('pt').onclick = function (e) { var b = e.target.closest('button'); if (b) { packs(+b.dataset.i); $('pt').children[b.dataset.i].focus(); } };
-  $('pk').addEventListener('click', function (e) { var a = e.target.closest('[data-pack]'); if (a) document.querySelector('#contact [name=project_name]').value = a.dataset.pack; });
-  packs(0); document.addEventListener('langchange', function () { packs(pc); });
+  $('pk').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-pack]'); if (!a) return;
+    e.preventDefault(); var name = pform.elements.project_name, old = fam < 0 ? '' : T(PK[fam].t);
+    fam = pc; pf.hidden = false; ps.disabled = false; ps.removeAttribute('aria-invalid'); field(+a.dataset.pack + 1);
+    if (!name.value.trim() || name.value === old) name.value = T(PK[fam].t);
+    pform.scrollIntoView(); ps.focus({ preventScroll: true });
+  });
+  packs(0); document.addEventListener('langchange', function () { packs(pc); if (fam > -1) field(ps.selectedIndex); });
   $('il').innerHTML = IN.map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
   $('pg').innerHTML = PR.map(function (x) { return '<li><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('');
   $('wh').innerHTML = WH.map(function (x) { return '<details><summary><h3>' + x[0] + '</h3></summary><p class="txt">' + x[1] + '</p></details>'; }).join('');
