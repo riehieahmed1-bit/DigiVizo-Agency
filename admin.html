@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Administration, DigiVizo Agency</title>
+<link rel="manifest" href="/admin.webmanifest"><link rel="apple-touch-icon" href="/assets/icone-192-v1.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -228,7 +229,8 @@ main h1{font-size:clamp(28px,3.4vw,44px)}
   <main class="wrap">
     <div class="headline"><h1 id="title"></h1><button class="btn small" id="add">Ajouter une offre</button></div>
     <div class="tools"><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher">
-      <button class="btn line small" id="refresh">Actualiser</button><button class="btn line small" id="csv">Exporter en CSV</button></div>
+      <button class="btn line small" id="refresh">Actualiser</button><button class="btn line small" id="csv">Exporter en CSV</button><button class="btn small" id="push" hidden>Activer les alertes</button></div>
+    <p class="msg" id="pmsg" role="status"></p>
     <div class="chips" id="tabs"></div>
     <p class="msg" id="msg" role="status" style="margin:12px 0"></p>
     <div id="list"></div>
@@ -289,7 +291,7 @@ window.SUPABASE_CONFIG = {
       gate('login'); say($('gmsg'), r.error ? 'Vérification impossible. Avez-vous lancé supabase-setup.sql ?' : 'Ce compte n’a pas accès à l’administration.', true);
       await db.auth.signOut(); return;
     }
-    say($('gmsg'), ''); $('gate').hidden = true; $('app').hidden = false; await load();
+    say($('gmsg'), ''); $('gate').hidden = true; $('app').hidden = false; alerts(); await load();
   }
   async function load() {
     say($('msg'), 'Chargement…');
@@ -301,6 +303,41 @@ window.SUPABASE_CONFIG = {
     })).catch(function (e) { console.error(e); return null; });
     if (!res) return say($('msg'), 'Chargement impossible. Cliquez sur Actualiser, ou relancez supabase-setup.sql si une table manque.', true);
     res.forEach(function (x) { data[x[0]] = x[1]; }); say($('msg'), ''); draw();
+  }
+  /* Alertes : une notification sur cet appareil à chaque nouvelle demande */
+  function alerte(action) { return db.functions.invoke('alerte', { body: { action: action } }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+  function same(a, b) { return a && a.byteLength === b.length && new Uint8Array(a).every(function (x, i) { return x === b[i]; }); }
+  async function alerts() {
+    var b = $('push'), p = $('pmsg'), ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, reg, sub;
+    if (!ok) {
+      if (/iPhone|iPad/.test(navigator.userAgent)) say(p, 'Pour recevoir les alertes sur iPhone : dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Ouvrez ensuite DigiVizo depuis cette icône.');
+      return;
+    }
+    function show() { b.hidden = false; b.textContent = sub ? 'Arrêter les alertes ici' : 'Activer les alertes'; b.className = 'btn small' + (sub ? ' line' : ''); }
+    async function keep() {
+      var j = sub.toJSON(), x = await db.from('push_subscriptions').insert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
+      if (x.error && x.error.code !== '23505') throw x.error; /* 23505 : cet appareil est déjà enregistré */
+    }
+    try { reg = await navigator.serviceWorker.register('/sw.js'); sub = await reg.pushManager.getSubscription(); if (sub) await keep(); } catch (e) { console.error(e); if (!reg) return; }
+    show();
+    b.onclick = async function () {
+      b.disabled = true;
+      try {
+        if (sub) {
+          var d = await db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); if (d.error) throw d.error;
+          await sub.unsubscribe(); sub = null; say(p, 'Les alertes sont arrêtées sur cet appareil.');
+        } else if (await Notification.requestPermission() !== 'granted') say(p, 'Votre navigateur bloque les notifications. Autorisez-les pour ce site dans ses réglages, puis réessayez.', true);
+        else {
+          say(p, 'Activation…'); await navigator.serviceWorker.ready;
+          var k = (await alerte('cle')).cle.replace(/-/g, '+').replace(/_/g, '/'), key = Uint8Array.from(atob(k), function (c) { return c.charCodeAt(0); });
+          var s = await reg.pushManager.getSubscription(); if (s && !same(s.options.applicationServerKey, key)) await s.unsubscribe();
+          sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+          try { await keep(); } catch (e) { await sub.unsubscribe(); sub = null; throw e; }
+          var t = await alerte('test'); say(p, t.envoyes ? 'Alertes actives. Une notification de test vient de partir.' : 'Appareil enregistré, mais la notification de test n’est pas partie. Réessayez plus tard.', !t.envoyes);
+        }
+      } catch (e) { console.error(e); say(p, 'Activation ou arrêt impossible. Réessayez dans un instant.', true); }
+      b.disabled = false; show();
+    };
   }
   function shown() {
     var q = $('q').value.trim().toLowerCase();
