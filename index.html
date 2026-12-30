@@ -710,11 +710,11 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
     <div class="links"><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener">TikTok</a></div></div>
   <form class="form" data-table="project_requests" data-ok="Merci ! Votre demande est enregistrée. Nous vous recontactons rapidement." novalidate>
       <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label id="packField" hidden>Offre choisie<select name="pack" required disabled data-msg="Choisissez une offre."></select></label>
       <div class="row2"><label>Nom et prénom<input name="full_name" autocomplete="name" minlength="3" maxlength="120" required data-msg="Indiquez votre nom et prénom."></label>
       <label>Téléphone<input name="phone" type="tel" autocomplete="tel" pattern="[+0-9 \(\).\-]{8,25}" maxlength="25" required placeholder="+216" data-msg="Indiquez un numéro de téléphone valide."></label></div>
       <label><span>Adresse e-mail <small>(facultatif)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" data-msg="Indiquez une adresse e-mail valide."></label>
       <label>Votre besoin<select name="project_name" required data-msg="Choisissez votre besoin."><option value="">Choisissez</option><option value="Sites web">Sites web</option><option value="Réseaux sociaux">Réseaux sociaux</option><option value="Publicité Facebook et Instagram">Publicité Facebook et Instagram</option><option value="Création de contenu">Création de contenu</option><option value="SEO &amp; croissance organique">SEO &amp; croissance organique</option><option value="Autre besoin">Autre besoin</option></select></label>
+      <label id="packField" hidden>Offre choisie<select name="pack" required disabled data-msg="Choisissez une offre."></select></label>
       <label><span>Message <small>(facultatif)</small></span><textarea name="message" maxlength="880" placeholder="Vos besoins, votre budget ou vos délais"></textarea></label>
       <div class="cap"></div>
       <button class="btn" type="submit">Envoyer ma demande</button><p class="msg" role="status"></p>
@@ -895,6 +895,13 @@ window.SUPABASE_CONFIG = {
     c.p.forEach(function (p) { ps.add(new Option(offer(c, p, T), c.t + ', ' + offer(c, p, same))); }); ps.selectedIndex = v;
   }
   pform.addEventListener('reset', function () { fam = -1; pf.hidden = true; ps.disabled = true; ps.replaceChildren(); });
+  // Besoin choisi : si des offres existent, le champ « Offre choisie » s'affiche et devient obligatoire.
+  function need(v) {
+    var k = PK.findIndex(function (c) { return c.t === pform.elements.project_name.value; });
+    if (k < 0) { fam = -1; pf.hidden = true; ps.disabled = true; ps.replaceChildren(); return; }
+    fam = k; pf.hidden = false; ps.disabled = false; ps.removeAttribute('aria-invalid'); field(v || 0);
+  }
+  pform.elements.project_name.addEventListener('change', function () { need(); });
   var pc = 0;
   function packs(k) {
     var c = PK[pc = k];
@@ -908,16 +915,14 @@ window.SUPABASE_CONFIG = {
   $('pt').onclick = function (e) { var b = e.target.closest('button'); if (b) { packs(+b.dataset.i); $('pt').children[b.dataset.i].focus(); } };
   $('pk').addEventListener('click', function (e) {
     var a = e.target.closest('[data-pack]'); if (!a) return;
-    e.preventDefault(); var name = pform.elements.project_name, old = fam < 0 ? '' : PK[fam].t;
-    fam = pc; pf.hidden = false; ps.disabled = false; ps.removeAttribute('aria-invalid'); field(+a.dataset.pack + 1);
-    if (!name.value || name.value === old) name.value = PK[fam].t;
+    e.preventDefault(); pform.elements.project_name.value = PK[pc].t; need(+a.dataset.pack + 1);
     pform.scrollIntoView(); ps.focus({ preventScroll: true });
   });
   packs(0);
   /* lien direct depuis les pages de services : /?pack=2-0 (famille, numéro du pack) ou /?besoin=Publicité… */
   var qs = new URLSearchParams(location.search), qp = (qs.get('pack') || '').match(/^([0-2])-([0-2])$/), qb = qs.get('besoin');
   if (qp) addEventListener('load', function () { packs(+qp[1]); $('pk').querySelector('[data-pack="' + qp[2] + '"]').click(); });
-  else if (qb) { var bo = Array.from(pform.elements.project_name.options).find(function (o) { return o.value === qb; }); if (bo) bo.selected = true; }
+  else if (qb) { var bo = Array.from(pform.elements.project_name.options).find(function (o) { return o.value === qb; }); if (bo) { bo.selected = true; need(); } }
   document.addEventListener('langchange', function () { packs(pc); if (fam > -1) field(ps.selectedIndex); });
   $('il').innerHTML = IN.map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
   $('pg').innerHTML = PR.map(function (x) { return '<li><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('');
