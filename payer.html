@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paiement en ligne | DigiVizo Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Payez votre pack ou votre devis DigiVizo en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0F2E">
+<link rel="preload" href="/assets/archivo-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/logo-v1.png">
+<style>
+/* DigiVizo Agency : une famille (Archivo), deux largeurs. */
+@font-face{font-family:"Archivo";src:url(/assets/archivo-v1.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#0A0F2E;--raise:#131B47;--ink:#fff;--muted:#B6BEE0;--line:#29336B;--violet:#3355FF;--lime:#FF6A3D;--paper:#F1F3FB;--dark:#0A0F2E;--r:36px;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3{margin:0;font-family:var(--f);font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(33px,5.3vw,78px)}
+h2{font-size:clamp(29px,3.7vw,54px)}
+h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.2}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.paper :focus-visible,.contact :focus-visible{outline-color:currentColor}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:60;background:#fff;color:#000;padding:10px 16px}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:12px;background:var(--lime);color:var(--dark);font:700 16px/1.2 var(--f);text-decoration:none;cursor:pointer}
+.btn:hover{background:#FF8A66}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn.ink{background:var(--dark);color:#fff}.btn.ink:hover{background:#1E2756}
+.btn.small{min-height:44px;padding:9px 18px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:wait}
+
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:30px;min-height:80px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-weight:800;font-stretch:115%;font-size:18px;line-height:1.1}
+.brand img{width:44px;height:44px}
+.brand small{display:block;margin-top:3px;font-size:10px;font-weight:600;font-stretch:100%;letter-spacing:.34em;text-transform:uppercase;color:#AEB8F2}
+.nav{display:flex;align-items:center;gap:28px}
+.nav>a:not(.btn),.drop>button{background:none;border:0;padding:10px 0;color:var(--ink);font:500 16px var(--f);text-decoration:none;cursor:pointer}
+.nav>a:not(.btn):hover,.drop>button:hover{color:var(--lime)}
+.nav a[aria-current]{color:var(--lime)}
+.drop{position:relative}
+.drop>button::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.drop>div{position:absolute;left:-22px;top:100%;width:310px;padding:12px;border-radius:16px;background:var(--raise);border:1px solid var(--line);display:none}
+.drop.open>div{display:block}
+.drop>div a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;font-weight:500}
+.drop>div a:hover{background:var(--line)}
+.burger{display:none}
+
+.hero{position:relative;overflow:hidden;text-align:center;padding-top:clamp(60px,8.5vw,120px);background:radial-gradient(62% 56% at 50% 100%,#4F6DFF 0,#2C47E0 34%,#1A2580 62%,transparent 100%)}
+.hero h1{max-width:15.5em;margin-inline:auto}
+.hero h1.pair{max-width:none;font-size:clamp(32px,4.5vw,66px)}.pair span{display:block;text-wrap:balance}
+.hero .sub{max-width:34em;margin:26px auto 34px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#DCE1F2}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#scene{position:relative;height:clamp(260px,34vw,470px);margin-top:18px}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}#scene canvas{opacity:0;transition:opacity .5s}#scene.on canvas{opacity:1}#scene.on img{opacity:0}
+.hero.short{padding-bottom:clamp(90px,11vw,160px)}
+
+section{padding:clamp(72px,9vw,130px) 0}
+.paper{background:var(--paper);color:var(--dark);border-radius:var(--r);margin-inline:clamp(0px,1.4vw,20px)}
+.paper{--muted:#545A72;--line:#C9CFE3}
+.intro{max-width:38em;margin-top:20px;font-size:19px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start}
+.two>:first-child{position:sticky;top:120px}
+
+.acc{margin-top:clamp(32px,4vw,56px);border-top:1.5px solid var(--line)}
+.two .acc{margin-top:0}
+.acc details{border-bottom:1.5px solid var(--line)}
+.acc summary{display:flex;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary>:first-child{flex:1;min-width:0}
+.acc summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 18px no-repeat}
+.acc details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/18px 2.5px no-repeat}
+.acc.big h3{font-size:clamp(22px,2.9vw,40px)}
+.acc summary p{color:var(--muted);margin-top:4px}
+.body{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px 44px;padding:4px 0 36px}
+.body b{display:block;margin-bottom:8px}
+.body ul{margin:0;padding:0;list-style:none}
+.body ul,.body p,.acc .txt{color:var(--muted)}
+.acc .txt{max-width:44em;padding:0 40px 26px 0;white-space:pre-line}
+
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:clamp(32px,4vw,56px)}
+.pairs>div{padding:24px 0;border-top:1px solid var(--line)}
+.pairs p{margin-top:6px;color:var(--muted)}
+
+.steps{list-style:none;margin:clamp(36px,4.4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;margin-bottom:14px;font:800 clamp(46px,5vw,72px)/1 var(--f);font-stretch:125%;letter-spacing:-.04em;color:var(--violet)}
+.steps p{margin-top:6px;color:var(--muted)}
+
+.cases{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:clamp(32px,4vw,56px)}
+.case{padding:30px;border-radius:24px;background:var(--raise)}
+.case:first-child{background:#1F35B8;--muted:#D3DBFF}
+.case dl{margin:22px 0 0}.case dt{font-weight:700;margin-top:14px}.case dd{margin:2px 0 0;color:var(--muted)}
+
+.find{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;margin:32px 0 12px}
+.find input{width:min(320px,100%)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:7px 15px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;font:600 14px var(--f);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+.paper .chips button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.arts button{display:block;width:100%;padding:24px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.arts button:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.arts span{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+
+.tabs{margin-top:32px}.tabs button{min-height:46px;padding:9px 20px;font-size:16px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;align-items:stretch}
+.pack{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:24px;background:var(--raise)}
+.pack.top1{background:#1F35B8;--muted:#D3DBFF;--line:#4F6DFF}
+.pack .tag{position:absolute;top:-15px;inset-inline-start:30px;padding:5px 12px;border-radius:99px;background:#fff;color:var(--dark);font-weight:700;font-size:14px;line-height:1.3}
+.pack>p{margin-top:8px;color:var(--muted)}
+.pack .price{margin:22px 0 0;color:var(--ink);font-size:16px;line-height:1.3}
+.pack .price b{font-size:clamp(38px,3.6vw,52px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.pack .price i{display:block;min-height:1.3em;font-style:normal;color:var(--muted)}
+.pack ul{flex:1;margin:22px 0 26px;padding:0;list-style:none}
+.pack li{padding:9px 0;border-top:1px solid var(--line)}
+.pack .alt{margin-top:10px;padding:8px;text-align:center;font-size:15px;text-underline-offset:4px}
+.packnote{margin-top:24px;max-width:46em;color:var(--muted)}
+@media(min-width:981px) and (max-width:1120px){.bar{gap:20px}.nav{gap:18px;white-space:nowrap}.drop>div{white-space:normal}}
+@media(max-width:980px){.packs{grid-template-columns:1fr}.pack .price i{min-height:0}}
+
+.join{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.join h2{max-width:13em}
+
+.contact{background:#2541D6;border-radius:var(--r);margin-inline:clamp(0px,1.4vw,20px)}
+.contact .sub{margin:20px 0 28px;font-size:19px;color:#DDE3FF;max-width:28em}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px}
+.links a{text-underline-offset:4px}
+
+form{display:grid;gap:16px}
+.form{background:var(--bg);color:#fff;border-radius:24px;padding:clamp(22px,3vw,38px);--muted:#B6BEE0;--line:#343F7A}
+.form :focus-visible{outline-color:var(--lime)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-weight:600;font-size:15px}
+label small{font-weight:400;font-size:14px;color:var(--muted)}
+input,textarea,select{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:400 16px/1.4 var(--f)}
+select option{background:#131B47;color:#fff}
+textarea{min-height:104px;resize:vertical}
+::placeholder{color:#98A0C2;opacity:1}
+input[type=file]{padding:9px}
+input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border:0;border-radius:7px;background:var(--line);color:inherit;font:600 14px var(--f)}
+[aria-invalid=true]{border-color:#FF8095!important}
+.msg{min-height:1.6em;color:var(--muted);font-size:15px}.msg.err{color:#FF9BAC}
+.cap{display:grid;gap:9px}
+.cap div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cap canvas{width:190px;height:64px;border-radius:10px;border:1.5px solid var(--line)}
+.cap button{min-height:44px;padding:8px 13px;border-radius:9px;border:1.5px solid var(--line);background:none;color:inherit;font:500 14px var(--f);cursor:pointer}
+.cap input{text-transform:uppercase;letter-spacing:.16em}.cap input::placeholder{text-transform:none;letter-spacing:0}
+
+footer{padding:clamp(64px,8vw,110px) 0 36px}
+.foot{display:grid;grid-template-columns:1.7fr .8fr 1.4fr .8fr .8fr;gap:40px}
+.foot img{width:68px;height:68px;margin-bottom:18px}
+.foot p{max-width:24em;color:var(--muted)}
+.foot b{display:block;margin-bottom:10px}
+.foot a,.legal button{display:block;padding:5px 0;color:var(--muted);text-decoration:none}
+.foot a:hover,.legal button:hover{color:#fff}
+.legal{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.legal button{background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+dialog{width:min(720px,100% - 32px);max-height:86vh;padding:clamp(24px,4vw,44px);border:0;border-radius:24px;background:var(--paper);color:var(--dark);overflow:auto}
+dialog::backdrop{background:rgba(5,8,26,.8)}
+dialog h2{font-size:clamp(25px,3vw,36px);margin-bottom:18px;padding-right:20px}
+dialog p{margin-bottom:14px}
+dialog .btn{margin-top:10px}
+
+@media(max-width:980px){
+ .burger{display:inline-flex}
+ .nav{display:none;position:fixed;inset:81px 0 0;overflow:auto;flex-direction:column;align-items:flex-start;gap:6px;padding:26px 24px 60px;background:var(--bg)}
+ .nav.open{display:flex}
+ .nav>a:not(.btn),.drop>button{font:800 26px var(--f);font-stretch:125%}
+ .drop>div{position:static;border:0;background:none;width:auto;padding:0 0 10px}
+ .nav .btn{margin-top:14px}
+ .two,.cases,.foot{grid-template-columns:1fr}.two>:first-child{position:static}
+ .body{grid-template-columns:1fr 1fr}.body>:first-child{grid-column:1/-1}
+ .steps{grid-template-columns:1fr 1fr}
+ .foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}
+}
+@media(max-width:680px){:root{--r:26px}.pairs,.arts,.body,.row2{grid-template-columns:1fr}.steps{gap:32px 22px}.wrap{width:calc(100% - 40px)}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.brand{margin-inline-end:auto}.bar .links{margin:0;font-weight:500}
+.hero.page{padding-bottom:clamp(64px,8vw,110px)}.hero.page h1{font-size:clamp(33px,4.8vw,66px)}
+.steps{grid-template-columns:repeat(4,1fr)}.packs.n2{grid-template-columns:1fr 1fr}
+.crumb{margin-bottom:22px;font-size:15px;color:#DCE1F2}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}.packs.n2{grid-template-columns:1fr}.bar .links{display:none}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+@media(max-width:680px){.end{flex-direction:column;align-items:flex-start}.end .acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><img src="/assets/logo-v1.png" alt="" width="44" height="44"><span>DigiVizo<small>Agency</small></span></a>
+  <nav class="links" aria-label="Navigation principale"><a href="/#services">Services</a><a href="/#packs">Packs</a><a href="/#methode">Méthode</a></nav>
+  <a class="btn line small" href="/#contact">Nous contacter</a>
+</div></header>
+<main id="main">
+<style>
+#main{min-height:70vh}.pay{padding:clamp(40px,6vw,84px) 0 clamp(72px,9vw,130px)}
+.pay h1{font-size:clamp(33px,4.4vw,60px)}.pay .intro{margin-top:16px}
+.pay .two{margin-top:clamp(28px,4vw,48px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sum dt{color:var(--muted)}.sum dl{margin:0}.sum dd{margin:2px 0 0;font-weight:700;font-size:20px;overflow-wrap:anywhere}
+.sum dd+dt{margin-top:14px}.sum .amt{margin-top:18px;font-size:clamp(40px,5vw,64px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1.05}
+.sum ul{margin:22px 0 0;padding:0;list-style:none}.sum li{padding:9px 0;border-top:1px solid var(--line)}
+.sum p{margin-top:18px;color:var(--muted)}
+.state{display:grid;gap:14px;justify-items:start}.state svg{width:64px;height:64px}.state p{color:var(--muted)}
+.try{padding:12px 16px;border-radius:12px;background:#FFD9CC;color:var(--dark);font-weight:600}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.pick a{display:grid;gap:6px;padding:22px;border-radius:20px;background:var(--raise);text-decoration:none}.pick a:hover{background:var(--line)}
+.pick b{font-size:26px;font-stretch:125%}.pay h2{font-size:clamp(23px,2.4vw,32px);margin-top:40px}
+#main[dir=rtl] *{letter-spacing:0}#main[dir=rtl] input{direction:ltr;text-align:right}
+@media(max-width:980px){.pay .two,.pick{grid-template-columns:1fr}}
+</style>
+<div class="wrap pay" id="pay"><h1>Paiement en ligne</h1><p class="intro">Chargement…</p><noscript><p>Activez JavaScript pour payer en ligne, ou appelez le 26 662 150.</p></noscript></div>
+<script>
+(function () {
+  var PK = [{"t":"Réseaux sociaux","per":"par mois","from":0,"note":"Le budget publicitaire (Meta Ads) n’est pas compris dans ces packs.","p":[["Départ","Pour une page active sans y passer vos soirées.",350,["8 publications par mois","4 visuels créés pour vous","Textes rédigés","Calendrier et programmation","Modération de base"]],["Visibilité","Pour publier souvent et rester présent en story.",500,["12 publications par mois","8 visuels créés pour vous","Stories","Textes rédigés","Calendrier et programmation","Modération","Bilan chaque mois"],1],["Croissance","Pour ajouter la vidéo et décider avec des chiffres.",650,["16 publications par mois","10 visuels créés pour vous","1 vidéo courte","Stories","Textes et programmation","Modération","Analyse des résultats","Recommandations chaque mois"]]]},{"t":"Création de contenu","per":"à utiliser en 6 mois","from":0,"note":"Un visuel coûte 25 crédits, une vidéo courte 100 crédits. Vous mélangez les deux comme vous voulez.","p":[["300 crédits","Pour une offre ou un lancement.",500,["12 visuels ou 3 vidéos","Formats pour chaque réseau","À vos couleurs et votre logo","Fichiers prêts à publier"]],["600 crédits","Pour tenir plusieurs campagnes.",1000,["24 visuels ou 6 vidéos","Formats pour chaque réseau","À vos couleurs et votre logo","Fichiers prêts à publier"]],["1 000 crédits","Pour alimenter vos réseaux pendant des mois.",1500,["40 visuels ou 10 vidéos","Formats pour chaque réseau","À vos couleurs et votre logo","Fichiers prêts à publier"]]]}], D = {"Réseaux sociaux":["Social media","وسائل التواصل"],"Création de contenu":["Content creation","إنشاء المحتوى"],"par mois":["per month","شهريًا"],"à utiliser en 6 mois":["to use within 6 months","صالحة لمدة 6 أشهر"],"Le budget publicitaire (Meta Ads) n’est pas compris dans ces packs.":["The advertising budget (Meta Ads) is not included in these packages.","ميزانية الإعلانات (Meta Ads) غير مشمولة في هذه الباقات."],"Un visuel coûte 25 crédits, une vidéo courte 100 crédits. Vous mélangez les deux comme vous voulez.":["A visual costs 25 credits, a short video 100 credits. Mix the two as you like.","التصميم الواحد بـ 25 رصيدًا والفيديو القصير بـ 100 رصيد. امزج بينهما كما تشاء."],"Départ":["Starter","البداية"],"Visibilité":["Visibility","الظهور"],"Croissance":["Growth","النمو"],"8 publications par mois":["8 posts per month","8 منشورات شهريًا"],"12 publications par mois":["12 posts per month","12 منشورًا شهريًا"],"16 publications par mois":["16 posts per month","16 منشورًا شهريًا"],"4 visuels créés pour vous":["4 visuals made for you","4 تصاميم خاصة بك"],"8 visuels créés pour vous":["8 visuals made for you","8 تصاميم خاصة بك"],"10 visuels créés pour vous":["10 visuals made for you","10 تصاميم خاصة بك"],"Textes rédigés":["Copywriting","كتابة النصوص"],"Calendrier et programmation":["Calendar and scheduling","جدول النشر والبرمجة"],"Modération de base":["Basic moderation","متابعة أساسية للتعليقات"],"Modération":["Moderation","متابعة التعليقات"],"Stories":["Stories","ستوري"],"Bilan chaque mois":["Monthly review","حصيلة كل شهر"],"1 vidéo courte":["1 short video","فيديو قصير واحد"],"Textes et programmation":["Copywriting and scheduling","كتابة النصوص والبرمجة"],"Analyse des résultats":["Results analysis","تحليل النتائج"],"Recommandations chaque mois":["Monthly recommendations","توصيات كل شهر"],"300 crédits":["300 credits","300 رصيد"],"600 crédits":["600 credits","600 رصيد"],"1 000 crédits":["1,000 credits","1000 رصيد"],"12 visuels ou 3 vidéos":["12 visuals or 3 videos","12 تصميمًا أو 3 فيديوهات"],"24 visuels ou 6 vidéos":["24 visuals or 6 videos","24 تصميمًا أو 6 فيديوهات"],"40 visuels ou 10 vidéos":["40 visuals or 10 videos","40 تصميمًا أو 10 فيديوهات"],"Formats pour chaque réseau":["Formats for each network","مقاسات لكل شبكة"],"À vos couleurs et votre logo":["In your colours, with your logo","بألوانك وشعارك"],"Fichiers prêts à publier":["Files ready to post","ملفات جاهزة للنشر"]};
+  var API = 'https://jqsihqhecnbpsioronks.supabase.co/functions/v1/paiement', KEY = 'sb_publishable_KM0XMU8ZrsSvXxHA13-gxg_-CbdZaCE';
+  Object.assign(D, {
+    'Paiement en ligne': ['Online payment', 'الدفع عبر الإنترنت'],
+    'Choisissez un pack à payer par carte ou avec Flouci.': ['Choose a package to pay by card or with Flouci.', 'اختر باقة لدفعها بالبطاقة أو عبر فلوسي.'],
+    'Pour un site web, demandez d’abord un devis : nous vous envoyons ensuite un lien de paiement.': ['For a website, ask for a quote first: we then send you a payment link.', 'لموقع إلكتروني، اطلب عرض سعر أولًا ثم نرسل لك رابط الدفع.'],
+    'Vérifiez votre commande, puis payez sur la page sécurisée de Flouci.': ['Check your order, then pay on Flouci’s secure page.', 'راجع طلبك ثم ادفع على صفحة فلوسي الآمنة.'],
+    'Votre commande': ['Your order', 'طلبك'], 'Paiement du premier mois. Il n’y a pas de prélèvement automatique : chaque mois suivant se paie séparément.': ['Payment for the first month. Nothing is charged automatically: each following month is paid separately.', 'دفع الشهر الأول. لا يوجد خصم تلقائي: كل شهر لاحق يُدفع على حدة.'],
+    'Nom et prénom': ['Full name', 'الاسم واللقب'], 'Téléphone': ['Phone', 'الهاتف'], 'Adresse e-mail (facultatif)': ['Email address (optional)', 'البريد الإلكتروني (اختياري)'],
+    'Payer': ['Pay', 'ادفع'], 'Choisir un autre pack': ['Choose another package', 'اختيار باقة أخرى'],
+    'Indiquez votre nom et prénom.': ['Enter your full name.', 'أدخل اسمك ولقبك.'], 'Indiquez un numéro de téléphone valide.': ['Enter a valid phone number.', 'أدخل رقم هاتف صحيحًا.'], 'Indiquez une adresse e-mail valide.': ['Enter a valid email address.', 'أدخل بريدًا إلكترونيًا صحيحًا.'],
+    'Le paiement se fait chez Flouci, par carte ou avec l’application. Nous ne voyons jamais votre numéro de carte.': ['Payment takes place on Flouci, by card or with the app. We never see your card number.', 'يتم الدفع لدى فلوسي بالبطاقة أو بالتطبيق. لا نرى رقم بطاقتك أبدًا.'],
+    'Après le paiement, nous vous appelons pour confirmer le contenu avant de commencer. Une question ou une annulation ? Appelez le 26 662 150.': ['After payment, we call you to confirm the details before starting. A question or a cancellation? Call 26 662 150.', 'بعد الدفع نتصل بك لتأكيد المحتوى قبل البدء. لسؤال أو إلغاء اتصل على \u206626 662 150\u2069.'],
+    'Le paiement en ligne ouvre bientôt. En attendant, commandez sur WhatsApp.': ['Online payment opens soon. Until then, order on WhatsApp.', 'الدفع عبر الإنترنت سيفتح قريبًا. في الأثناء اطلب عبر واتساب.'],
+    'Commander sur WhatsApp': ['Order on WhatsApp', 'اطلب عبر واتساب'], 'Écrire sur WhatsApp': ['Message us on WhatsApp', 'راسلنا على واتساب'],
+    'Ouverture de la page de paiement…': ['Opening the payment page…', 'جارٍ فتح صفحة الدفع…'], 'Chargement…': ['Loading…', 'جارٍ التحميل…'],
+    'Le prix de ce pack a changé. Rechargez la page.': ['The price of this package has changed. Reload the page.', 'تغيّر سعر هذه الباقة. أعد تحميل الصفحة.'],
+    'Trop d’essais. Réessayez dans une heure ou appelez le 26 662 150.': ['Too many attempts. Try again in an hour or call 26 662 150.', 'محاولات كثيرة. أعد المحاولة بعد ساعة أو اتصل على \u206626 662 150\u2069.'],
+    'La page de paiement ne s’ouvre pas. Réessayez ou appelez le 26 662 150.': ['The payment page won’t open. Try again or call 26 662 150.', 'تعذّر فتح صفحة الدفع. أعد المحاولة أو اتصل على \u206626 662 150\u2069.'],
+    'Paiement reçu': ['Payment received', 'تم استلام الدفع'], 'Merci ! Nous vous contactons rapidement pour la suite.': ['Thank you! We’ll contact you soon about the next steps.', 'شكرًا! سنتواصل معك قريبًا بشأن الخطوات التالية.'],
+    'Référence': ['Reference', 'المرجع'], 'Montant': ['Amount', 'المبلغ'], 'Objet': ['For', 'الموضوع'],
+    'Confirmation en cours': ['Confirming your payment', 'جارٍ تأكيد الدفع'], 'Nous attendons la réponse de Flouci. Ne payez pas une deuxième fois.': ['We are waiting for Flouci’s answer. Do not pay a second time.', 'ننتظر رد فلوسي. لا تدفع مرة ثانية.'],
+    'La confirmation prend plus de temps que prévu. Revenez sur cette page dans quelques minutes, ou appelez le 26 662 150 avec la référence.': ['Confirmation is taking longer than expected. Come back to this page in a few minutes, or call 26 662 150 with the reference.', 'يستغرق التأكيد وقتًا أطول من المتوقع. عد إلى هذه الصفحة بعد دقائق أو اتصل على \u206626 662 150\u2069 مع ذكر المرجع.'],
+    'Le paiement n’a pas abouti. Vous pouvez réessayer.': ['The payment did not go through. You can try again.', 'لم تتم عملية الدفع. يمكنك إعادة المحاولة.'],
+    'Ce lien de paiement est annulé': ['This payment link has been cancelled', 'تم إلغاء رابط الدفع هذا'], 'Lien introuvable': ['Link not found', 'الرابط غير موجود'], 'Vérifiez l’adresse reçue, ou écrivez-nous sur WhatsApp.': ['Check the link you received, or message us on WhatsApp.', 'تحقق من الرابط الذي وصلك أو راسلنا على واتساب.'],
+    'Chargement impossible. Vérifiez votre connexion, puis rechargez la page.': ['Could not load. Check your connection, then reload the page.', 'تعذّر التحميل. تحقق من اتصالك ثم أعد تحميل الصفحة.'],
+    'Mode essai : aucun argent réel n’est débité.': ['Test mode: no real money is charged.', 'وضع تجريبي: لا يُخصم أي مبلغ حقيقي.']
+  });
+  var lang = 'fr'; try { lang = localStorage.getItem('dv-lang') || 'fr'; } catch (e) {}
+  var li = { en: 0, ar: 1 }[lang], main = document.getElementById('main'), box = document.getElementById('pay');
+  if (li != null) { main.lang = lang; main.dir = lang === 'ar' ? 'rtl' : 'ltr'; }
+  function t(s) { return li != null && D[s] ? D[s][li] : s; }
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
+  function add(n) { n.append.apply(n, [].slice.call(arguments, 1).filter(Boolean)); return n; }
+  function money(m) { var p = (m / 1000).toFixed(3).replace(/\.?0+$/, '').split('.'); return '\u2066' + p[0].replace(/\B(?=(\d{3})+$)/g, '\u00a0') + (p[1] ? ',' + p[1] : '') + '\u00a0DT\u2069'; }
+  function wa(text, label, cls) { var a = el('a', t(label), cls || 'btn line'); a.href = 'https://wa.me/21626662150?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener'; return a; }
+  async function api(o) {
+    var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(o) }), j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error }); return j;
+  }
+  function head(intro) { box.replaceChildren(el('h1', t('Paiement en ligne'))); if (intro) box.append(el('p', t(intro), 'intro')); }
+  function fail(x) { return t(x.code === 'prix' ? 'Le prix de ce pack a changé. Rechargez la page.' : x.code === 'trop' ? 'Trop d’essais. Réessayez dans une heure ou appelez le 26 662 150.' : x.code === 'ferme' ? 'Le paiement en ligne ouvre bientôt. En attendant, commandez sur WhatsApp.' : 'La page de paiement ne s’ouvre pas. Réessayez ou appelez le 26 662 150.'); }
+  function go(u) { var l = new URL(u); if (l.protocol !== 'https:') throw new Error('lien'); location.href = l.href; }
+  function summary(label, amount, list, note) {
+    var s = el('div', null, 'sum'), d = el('dl'); add(d, el('dt', t('Votre commande')), el('dd', label)); add(s, d, el('div', money(amount), 'amt'));
+    if (list) { var u = el('ul'); list.forEach(function (x) { u.append(el('li', t(x))); }); s.append(u); }
+    if (note) s.append(el('p', t(note))); return s;
+  }
+  var small = function () { return [el('p', t('Le paiement se fait chez Flouci, par carte ou avec l’application. Nous ne voyons jamais votre numéro de carte.'), 'msg'), el('p', t('Après le paiement, nous vous appelons pour confirmer le contenu avant de commencer. Une question ou une annulation ? Appelez le 26 662 150.'), 'msg')]; };
+
+  function choose() {
+    head('Choisissez un pack à payer par carte ou avec Flouci.');
+    PK.forEach(function (c, f) {
+      var g = el('div', null, 'pick'); c.p.forEach(function (p, i) { var a = el('a'); a.href = '/payer?pack=' + f + '-' + i; add(a, el('span', t(p[0])), el('b', money(p[2] * 1000)), el('span', t(c.per))); g.append(a); });
+      add(box, el('h2', t(c.t)), g);
+    });
+    box.append(el('p', t('Pour un site web, demandez d’abord un devis : nous vous envoyons ensuite un lien de paiement.'), 'packnote'));
+  }
+
+  function order(f, i) {
+    var c = PK[f], p = c.p[i], name = t(c.t) + ', ' + t(p[0]), form = el('form', null, 'form'), msg = el('p', '', 'msg'), b = el('button', t('Payer') + ' ' + money(p[2] * 1000), 'btn'), open = null;
+    head('Vérifiez votre commande, puis payez sur la page sécurisée de Flouci.');
+    form.noValidate = true; b.type = 'submit'; msg.setAttribute('role', 'status');
+    function field(n, label, type, auto, max, bad) { var l = el('label', t(label)), x = el('input'); x.name = n; x.type = type; x.autocomplete = auto; x.maxLength = max; x.required = n !== 'email'; x.dataset.bad = bad; l.append(x); form.append(l); return x; }
+    field('full_name', 'Nom et prénom', 'text', 'name', 120, 'Indiquez votre nom et prénom.').minLength = 3;
+    var ph = field('phone', 'Téléphone', 'tel', 'tel', 25, 'Indiquez un numéro de téléphone valide.'); ph.pattern = '[+0-9 \\(\\).\\-]{8,25}'; ph.placeholder = '+216';
+    field('email', 'Adresse e-mail (facultatif)', 'email', 'email', 254, 'Indiquez une adresse e-mail valide.');
+    add(form, b, msg); add.apply(null, [form].concat(small()));
+    var back = el('a', t('Choisir un autre pack')); back.href = '/payer';
+    var s = summary(name, p[2] * 1000, p[3], f === 0 ? 'Paiement du premier mois. Il n’y a pas de prélèvement automatique : chaque mois suivant se paie séparément.' : c.note); add(s, add(el('p'), back));
+    box.append(add(el('div', null, 'two'), s, form));
+    function say(x, e) { msg.textContent = x; msg.classList.toggle('err', !!e); }
+    function closed() { b.disabled = true; say(fail({ code: 'ferme' })); if (!form.querySelector('a')) msg.after(wa('Bonjour DigiVizo, je veux commander : ' + c.t + ', ' + p[0] + ' (' + p[2] + ' DT).', 'Commander sur WhatsApp', 'btn')); }
+    api({ action: 'etat' }).then(function (r) { open = r.actif; if (!open) closed(); }).catch(function () {});
+    form.oninput = function (e) { e.target.removeAttribute('aria-invalid'); };
+    form.onsubmit = async function (e) {
+      e.preventDefault(); if (b.disabled) return; var o = { action: 'acheter', pack: f + '-' + i, prix: p[2] };
+      for (var x of form.querySelectorAll('input')) { x.value = x.value.trim(); if (!x.checkValidity() || (x.name === 'full_name' && x.value.length < 3)) { x.setAttribute('aria-invalid', 'true'); x.focus(); return say(t(x.dataset.bad), true); } o[x.name] = x.value; }
+      b.disabled = true; say(t('Ouverture de la page de paiement…'));
+      try { go((await api(o)).url); } catch (x) { console.error(x); if (x.code === 'ferme') return closed(); b.disabled = false; say(fail(x), true); }
+    };
+  }
+
+  function state(icon, title, text, r) {
+    var s = el('div', null, 'state'), h = el('h2', t(title)); h.style.marginTop = 0; head();
+    if (icon) s.innerHTML = '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#3355FF"/><path d="M21 37.5 32 48l20-23" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var d = r && el('dl', null, 'sum'), ref = r && r.id.slice(0, 8).toUpperCase();
+    if (r) [['Objet', r.label], ['Montant', money(r.amount)], ['Référence', ref]].forEach(function (x) { add(d, el('dt', t(x[0])), el('dd', x[1])); });
+    add(s, r && r.test ? el('p', t('Mode essai : aucun argent réel n’est débité.'), 'try') : null, h, text && el('p', t(text)), d, wa('Bonjour DigiVizo, je vous écris au sujet de mon paiement' + (ref ? ' ' + ref : '') + '.', 'Écrire sur WhatsApp'));
+    s.setAttribute('role', 'status'); var w = el('div'); w.style.marginTop = '32px'; w.append(s); box.append(w);
+  }
+
+  async function link(id) {
+    var pid = (location.search.match(/payment_id=([\w-]+)/) || [])[1], back = (location.search.match(/retour=(ok|non)/) || [])[1], r;
+    for (var n = 0; n < 5; n++) {
+      r = await api({ action: 'voir', id: id, payment_id: pid });
+      if (r.status === 'paye') return state(true, 'Paiement reçu', 'Merci ! Nous vous contactons rapidement pour la suite.', r);
+      if (back !== 'ok') break;
+      state(false, 'Confirmation en cours', n < 4 ? 'Nous attendons la réponse de Flouci. Ne payez pas une deuxième fois.' : 'La confirmation prend plus de temps que prévu. Revenez sur cette page dans quelques minutes, ou appelez le 26 662 150 avec la référence.', r);
+      if (n < 4) await new Promise(function (k) { setTimeout(k, 3000); });
+    }
+    if (back === 'ok') return;
+    if (r.status === 'annule') return state(false, 'Ce lien de paiement est annulé', '', r);
+    head('Vérifiez votre commande, puis payez sur la page sécurisée de Flouci.');
+    var f = el('div', null, 'form'), b = el('button', t('Payer') + ' ' + money(r.amount), 'btn'), msg = el('p', back === 'non' ? t('Le paiement n’a pas abouti. Vous pouvez réessayer.') : '', 'msg' + (back === 'non' ? ' err' : ''));
+    f.style.cssText = 'display:grid;gap:16px'; msg.setAttribute('role', 'status'); b.type = 'button';
+    add(f, r.test ? el('p', t('Mode essai : aucun argent réel n’est débité.'), 'try') : null, b, msg); add.apply(null, [f].concat(small()));
+    if (!r.ouvert) { b.disabled = true; msg.textContent = fail({ code: 'ferme' }); }
+    b.onclick = async function () {
+      b.disabled = true; msg.className = 'msg'; msg.textContent = t('Ouverture de la page de paiement…');
+      try { var x = await api({ action: 'payer', id: id }); x.url ? go(x.url) : location.replace('/payer?id=' + id); } catch (e) { console.error(e); b.disabled = false; msg.className = 'msg err'; msg.textContent = fail(e); }
+    };
+    box.append(add(el('div', null, 'two'), summary(r.label, r.amount), f));
+  }
+
+  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); }); /* retour arrière depuis Flouci */
+  var m = location.search.match(/[?&]id=([0-9a-f-]{36})/), k = location.search.match(/[?&]pack=([01])-([0-2])/);
+  if (m) link(m[1]).catch(function (x) { console.error(x); x.code === 'introuvable' ? state(false, 'Lien introuvable', 'Vérifiez l’adresse reçue, ou écrivez-nous sur WhatsApp.') : head('Chargement impossible. Vérifiez votre connexion, puis rechargez la page.'); });
+  else if (k) order(+k[1], +k[2]); else choose();
+})();
+</script>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img src="/assets/logo-v1.png" alt="Logo DigiVizo Agency" width="68" height="68"><p>Publicité, réseaux sociaux, sites web et données, réunis pour vous amener des clients.</p></div>
+    <div><b>Nos offres</b><a href="/creation-site-web-tunisie">Création de site web</a><a href="/publicite-facebook-instagram-tunisie">Publicité Facebook et Instagram</a><a href="/gestion-reseaux-sociaux-tunisie">Gestion des réseaux sociaux</a><a href="/site-web-dentiste-tunisie">Site web pour dentiste</a></div>
+    <div><b>Agence</b><a href="/">Accueil</a><a href="/#packs">Packs</a><a href="/carrieres">Carrières</a></div>
+    <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="/#contact">Formulaire</a></div>
+  </div>
+  <div class="legal"><span>© 2027 DigiVizo Agency</span></div>
+</div></footer>
+</body>
+</html>

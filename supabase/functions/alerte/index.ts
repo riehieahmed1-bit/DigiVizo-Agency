@@ -51,10 +51,11 @@ Deno.serve(async (req) => {
     if (q.action === "nouvelle") {
       const c = await config();
       if (req.headers.get("x-hook-secret") !== c.hook_secret) return reply({ error: "forbidden" }, 403);
-      const job = q.table === "applications";
-      if ((!job && q.table !== "project_requests") || !/^[0-9a-f-]{36}$/.test(q.id)) return reply({ error: "input" }, 400);
-      const [row] = await rest(`${q.table}?id=eq.${q.id}&select=full_name,${job ? "job_title" : "project_name"}`);
+      if (!["project_requests", "applications", "payments"].includes(q.table) || !/^[0-9a-f-]{36}$/.test(q.id)) return reply({ error: "input" }, 400);
+      const [row] = await rest(`${q.table}?id=eq.${q.id}&select=full_name,${({ applications: "job_title", payments: "label,amount,test" } as Record<string, string>)[q.table] || "project_name"}`);
       if (!row) return reply({ error: "not_found" }, 404);
+      if (q.table === "payments") return reply(await send(c, { title: row.test ? "Paiement d’essai reçu" : "Paiement reçu", body: `${row.full_name} : ${row.amount / 1000} DT, ${row.label}`, tag: q.id }));
+      const job = q.table === "applications";
       return reply(await send(c, { title: job ? "Nouvelle candidature" : "Nouvelle demande de client", body: `${row.full_name} : ${job ? row.job_title : row.project_name}`, tag: q.id }));
     }
     if (!await admin(req)) return reply({ error: "forbidden" }, 403);
