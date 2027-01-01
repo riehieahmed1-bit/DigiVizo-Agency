@@ -139,6 +139,13 @@ section{padding:clamp(72px,9vw,130px) 0}
 .contact .sub{margin:20px 0 28px;font-size:19px;color:#DDE3FF;max-width:28em}
 .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px}
 .links a{text-underline-offset:4px}
+/* Logos des réseaux : /assets/reseaux-v1.svg */
+.sn{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;fill:#fff}
+.sn.wa{background:#25D366}.sn.fb{background:#0866FF}.sn.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)}.sn.tk{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.foot a:has(.sn){display:flex;align-items:center;gap:10px}
+.links.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px}
+.links.soc a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:12px;background:rgba(10,15,46,.35);font-weight:600;text-decoration:none}
+.links.soc a:hover{background:rgba(10,15,46,.6)}.links.soc .sn{width:34px;height:34px;padding:7px}
 
 form{display:grid;gap:16px}
 .form{background:var(--bg);color:#fff;border-radius:24px;padding:clamp(22px,3vw,38px);--muted:#B6BEE0;--line:#343F7A}
@@ -707,7 +714,7 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 <section id="contact" class="contact"><div class="wrap two">
   <div><h2>Parlons de votre croissance</h2><p class="sub">Décrivez votre activité en quelques lignes. Nous revenons vers vous avec des pistes concrètes, sans engagement.</p>
     <a class="btn" href="tel:+21626662150">Appeler le 26 662 150</a>
-    <div class="links"><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener">TikTok</a></div></div>
+    <div class="links soc"><a href="https://wa.me/21626662150" target="_blank" rel="noopener"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg>WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg>Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg>Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg>TikTok</a></div></div>
   <form class="form" data-table="project_requests" data-ok="Merci ! Votre demande est enregistrée. Nous vous recontactons rapidement." novalidate>
       <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2"><label>Nom et prénom<input name="full_name" autocomplete="name" minlength="3" maxlength="120" required data-msg="Indiquez votre nom et prénom."></label>
@@ -727,8 +734,8 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
     <div><img src="/assets/logo-v1.png" alt="Logo DigiVizo Agency"><p>Publicité, réseaux sociaux, sites web et données, réunis pour vous amener des clients.</p></div>
     <div><b>Agence</b><a href="#services">Services</a><a href="#packs">Packs</a><a href="#methode">Méthode</a><a href="#conseils">Conseils</a><a href="/carrieres">Carrières</a></div>
     <div><b>Nos offres</b><a href="/creation-site-web-tunisie">Création de site web</a><a href="/publicite-facebook-instagram-tunisie">Publicité Facebook et Instagram</a><a href="/gestion-reseaux-sociaux-tunisie">Gestion des réseaux sociaux</a><a href="/site-web-dentiste-tunisie">Site web pour dentiste</a></div>
-    <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">Formulaire</a></div>
-    <div><b>Réseaux</b><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener">TikTok</a></div>
+    <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg>WhatsApp</a><a href="#contact">Formulaire</a></div>
+    <div><b>Réseaux</b><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg>Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg>Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg>TikTok</a></div>
   </div>
   <div class="legal"><span>© <span id="y">2026</span> DigiVizo Agency</span><button data-legal="privacy">Confidentialité</button><button data-legal="terms">Conditions</button></div>
 </div></footer>
@@ -1049,7 +1056,7 @@ html[dir=rtl] .ai{transform-origin:bottom left}
 .dv-act .btn{margin-top:0;flex:1 1 150px}
 .dv-ok .btn.line:hover{background:rgba(10,15,46,.08)}
 </style>
-<a class="wa-fix" id="waFix" href="https://wa.me/21626662150?text=Bonjour%20DigiVizo%2C%20je%20voudrais%20un%20devis." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>WhatsApp</a>
+<a class="wa-fix" id="waFix" href="https://wa.me/21626662150?text=Bonjour%20DigiVizo%2C%20je%20voudrais%20un%20devis." target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor"><use href="/assets/reseaux-v1.svg#wa"/></svg>WhatsApp</a>
 <button class="btn ai-open" id="aiOpen" type="button" aria-haspopup="dialog"><svg class="ai-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13V7" stroke="#3355FF" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="5" fill="#FF6A3D"/><rect x="2" y="26" width="8" height="16" rx="4" fill="#3355FF"/><rect x="54" y="26" width="8" height="16" rx="4" fill="#3355FF"/><rect x="7" y="13" width="50" height="44" rx="15" fill="#fff" stroke="#3355FF" stroke-width="3"/><circle cx="21" cy="29" r="4.5" fill="#0A0F2E"/><circle cx="43" cy="29" r="4.5" fill="#0A0F2E"/><path d="M23 39l8 9 11-12" fill="none" stroke="#3355FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Poser une question</span></button>
 <div class="ai" id="ai" role="dialog" aria-labelledby="aiT" hidden>
   <div class="ai-head"><svg class="ai-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13V7" stroke="#3355FF" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="5" fill="#FF6A3D"/><rect x="2" y="26" width="8" height="16" rx="4" fill="#3355FF"/><rect x="54" y="26" width="8" height="16" rx="4" fill="#3355FF"/><rect x="7" y="13" width="50" height="44" rx="15" fill="#fff" stroke="#3355FF" stroke-width="3"/><circle cx="21" cy="29" r="4.5" fill="#0A0F2E"/><circle cx="43" cy="29" r="4.5" fill="#0A0F2E"/><path d="M23 39l8 9 11-12" fill="none" stroke="#3355FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2 id="aiT">DIGIVIZO AI</h2><p>Votre assistant intelligent</p></div>

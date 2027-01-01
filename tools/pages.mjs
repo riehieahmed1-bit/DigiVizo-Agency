@@ -82,9 +82,10 @@ const foot = `</main>
 <footer><div class="wrap">
   <div class="foot">
     <div><img src="/assets/logo-v1.png" alt="Logo DigiVizo Agency" width="68" height="68"><p>Publicité, réseaux sociaux, sites web et données, réunis pour vous amener des clients.</p></div>
-    <div><b>Nos offres</b>${PAGES.map(p => `<a href="/${p.slug}">${p.nav}</a>`).join('')}</div>
     <div><b>Agence</b><a href="/">Accueil</a><a href="/#packs">Packs</a><a href="/carrieres">Carrières</a></div>
-    <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a><a href="/#contact">Formulaire</a></div>
+    <div><b>Nos offres</b>${PAGES.map(p => `<a href="/${p.slug}">${p.nav}</a>`).join('')}</div>
+    <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg>WhatsApp</a><a href="/#contact">Formulaire</a></div>
+    <div><b>Réseaux</b><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg>Facebook</a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg>Instagram</a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg>TikTok</a></div>
   </div>
   <div class="legal"><span>© ${new Date().getFullYear()} DigiVizo Agency</span></div>
 </div></footer>
