@@ -299,8 +299,6 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 ["Gestion de la livraison","Delivery management","إدارة التوصيل"],
 ["Configuration de départ","Initial setup","الإعداد الأولي"],
 ["Offre choisie","Chosen offer","العرض المختار"],
-["Le paiement en ligne se fait chez Flouci. Il confirme votre commande ; nous validons ensuite le contenu avec vous avant de commencer. Les packs mensuels se paient mois par mois, sans prélèvement automatique.","Online payments are made through Flouci. They confirm your order; we then agree the details with you before starting. Monthly packages are paid month by month, with no automatic charge.","يتم الدفع عبر الإنترنت لدى فلوسي ويؤكد طلبك، ثم نتفق معك على المحتوى قبل البدء. الباقات الشهرية تُدفع شهرًا بشهر دون خصم تلقائي."],
-["Payer en ligne","Pay online","ادفع عبر الإنترنت"],
 ["Choisissez une offre","Choose an offer","اختر عرضًا"],
 ["Choisissez une offre.","Choose an offer.","اختر عرضًا."],
 ["Choisir ce pack","Choose this package","اختر هذه الباقة"],
@@ -771,7 +769,7 @@ window.SUPABASE_CONFIG = {
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   var LEGAL = {
     privacy: ['Confidentialité', ['Les informations envoyées par nos formulaires (coordonnées, message, CV) servent uniquement à vous répondre ou à étudier votre candidature. Elles ne sont pas vendues.', 'Elles sont enregistrées chez notre prestataire d’hébergement de données, Supabase, et seul l’administrateur du site peut les lire.', 'Les messages écrits à l’assistant sont traités par OpenRouter et par le fournisseur du modèle d’IA choisi, pour générer la réponse. Certains fournisseurs peuvent conserver les messages : ne partagez pas de données sensibles. Quand l’IA n’est pas disponible, votre question peut être envoyée à Wikipédia. Nous gardons les conversations 90 jours au maximum pour améliorer nos réponses, avec un identifiant technique chiffré pour limiter les abus. Votre historique est aussi gardé dans votre navigateur, où vous pouvez le supprimer.', 'Pour demander leur suppression, écrivez-nous sur WhatsApp au 26 662 150.']],
-    terms: ['Conditions', ['Les contenus de ce site sont fournis à titre d’information. Les offres, délais et budgets sont confirmés par écrit après un premier échange.', 'Le paiement en ligne se fait chez Flouci. Il confirme votre commande ; nous validons ensuite le contenu avec vous avant de commencer. Les packs mensuels se paient mois par mois, sans prélèvement automatique.']]
+    terms: ['Conditions', ['Les contenus de ce site sont fournis à titre d’information. Les offres, délais et budgets sont confirmés par écrit après un premier échange.']]
   };
   document.querySelectorAll('[data-legal]').forEach(function (b) { b.onclick = function () { showDialog.apply(null, LEGAL[b.dataset.legal]); }; });
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -904,13 +902,13 @@ window.SUPABASE_CONFIG = {
     fam = k; pf.hidden = false; ps.disabled = false; ps.removeAttribute('aria-invalid'); field(v || 0);
   }
   pform.elements.project_name.addEventListener('change', function () { need(); });
-  var pc = 0, payOn = false; /* payOn : le bouton « Payer en ligne » n'apparaît que si la fonction Supabase « paiement » est ouverte */
+  var pc = 0;
   function packs(k) {
     var c = PK[pc = k];
     $('pt').innerHTML = PK.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === k) + '">' + x.t + '</button>'; }).join('');
     $('pk').innerHTML = c.p.map(function (p, n) {
       return '<article class="pack' + (p[4] ? ' top1' : '') + '">' + (p[4] ? '<span class="tag">Notre conseil</span>' : '') + '<h3>' + p[0] + '</h3><p>' + p[1] + '</p><div class="price">' + (c.from ? '<i>À partir de</i>' : '') + '<b><bdi dir="ltr">' + money(p[2]) + '</bdi></b><i>' + c.per + '</i></div>' + ul(p[3]) +
-        '<a class="btn" href="#contact" data-pack="' + n + '">Choisir ce pack</a>' + (payOn && !c.from ? '<a class="btn line" style="margin-top:10px" href="/payer?pack=' + k + '-' + n + '">Payer en ligne</a>' : '') + '<a class="alt" target="_blank" rel="noopener" href="https://wa.me/21626662150?text=' + encodeURIComponent(T('Bonjour DigiVizo, je suis intéressé(e) par le pack :') + ' ' + T(c.t) + ', ' + offer(c, p, T)) + '">Ou sur WhatsApp</a></article>';
+        '<a class="btn" href="#contact" data-pack="' + n + '">Choisir ce pack</a><a class="alt" target="_blank" rel="noopener" href="https://wa.me/21626662150?text=' + encodeURIComponent(T('Bonjour DigiVizo, je suis intéressé(e) par le pack :') + ' ' + T(c.t) + ', ' + offer(c, p, T)) + '">Ou sur WhatsApp</a></article>';
     }).join('');
     $('pn').textContent = c.note;
   }
@@ -921,10 +919,6 @@ window.SUPABASE_CONFIG = {
     pform.scrollIntoView(); ps.focus({ preventScroll: true });
   });
   packs(0);
-  addEventListener('load', function () {
-    fetch(SUPABASE_CONFIG.url + '/functions/v1/paiement', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_CONFIG.key }, body: '{"action":"etat"}' })
-      .then(function (r) { return r.json(); }).then(function (r) { if (r.actif === true) { payOn = true; packs(pc); } }).catch(function () {});
-  });
   /* lien direct depuis les pages de services : /?pack=2-0 (famille, numéro du pack) ou /?besoin=Publicité… */
   var qs = new URLSearchParams(location.search), qp = (qs.get('pack') || '').match(/^([0-2])-([0-2])$/), qb = qs.get('besoin');
   if (qp) addEventListener('load', function () { packs(+qp[1]); $('pk').querySelector('[data-pack="' + qp[2] + '"]').click(); });

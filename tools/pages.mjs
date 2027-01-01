@@ -1,4 +1,4 @@
-// Crée les pages de services, payer.html, les tarifs du paiement (supabase/functions/paiement/tarifs.ts), 404.html et sitemap.xml. Lancer après tout changement de prix ou de style dans index.html :
+// Crée les pages de services, 404.html et sitemap.xml. Lancer après tout changement de prix ou de style dans index.html :
 //   node tools/pages.mjs
 // Les prix (liste PK) et le style viennent de index.html ; les textes sont ci-dessous.
 import fs from 'fs';
@@ -110,10 +110,3 @@ for (const p of PAGES) {
 }
 fs.writeFileSync('404.html', head('Page introuvable | DigiVizo Agency', 'Cette page n’existe pas ou a changé d’adresse.', '') + `<div class="hero page"><div class="wrap"><h1>Cette page n’existe pas</h1><p class="sub">Elle a peut-être changé d’adresse. Revenez à l’accueil ou écrivez-nous.</p><div class="acts"><a class="btn" href="/">Retour à l’accueil</a><a class="btn line" href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a></div></div></div>\n` + foot);
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ['/', ...PAGES.map(p => '/' + p.slug), '/carrieres'].map(u => `  <url><loc>${BASE}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
-// Paiement en ligne : seuls les packs à prix fixe (pas les sites, « à partir de »). Après un changement de prix, redéployez aussi la fonction Supabase « paiement ».
-const FIX = PK.filter((f, i) => { if (!f.from && i !== PK.slice(0, i + 1).filter(x => !x.from).length - 1) throw new Error('Les packs à prix fixe doivent venir avant les autres dans PK'); return !f.from; });
-const TR = new Function('return ' + ix.match(/var TR = (\[[\s\S]*?\]);\n  var LANGS/)[1])(), used = new Set(FIX.flatMap(f => [f.t, f.per, f.note, ...f.p.flatMap(p => [p[0], ...p[3]])]));
-const dict = Object.fromEntries(TR.filter(x => used.has(x[0])).map(x => [x[0], [x[1], x[2]]]));
-const js = o => () => JSON.stringify(o).replace(/</g, '\\u003c');
-fs.writeFileSync('payer.html', head('Paiement en ligne | DigiVizo Agency', 'Payez votre pack ou votre devis DigiVizo en ligne.', '') + fs.readFileSync('tools/payer.html', 'utf8').replace('/*PK*/[]', js(FIX)).replace('/*TR*/{}', js(dict)) + foot);
-fs.writeFileSync('supabase/functions/paiement/tarifs.ts', '// Créé par tools/pages.mjs à partir de index.html. Ne pas modifier à la main.\nexport const TARIFS: Record<string, { nom: string; prix: number }> = ' + JSON.stringify(Object.fromEntries(FIX.flatMap((f, i) => f.p.map((p, n) => [`${i}-${n}`, { nom: `${f.t}, ${p[0]}${f.per === 'par mois' ? ' (premier mois)' : ''}`, prix: p[2] }]))), null, 2) + ';\n');

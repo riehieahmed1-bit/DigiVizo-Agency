@@ -190,7 +190,6 @@ main h1{font-size:clamp(28px,3.4vw,44px)}
 .item>*{min-width:0;overflow-wrap:anywhere}
 .item small{color:var(--muted);font-size:14px}
 .item a{display:block;width:fit-content}
-#paydlg .msg.err{color:#B3261E}
 .item .more{margin-top:8px;color:var(--muted);white-space:pre-wrap}
 .item textarea{min-height:80px}
 .state{font-weight:700}.state.on{color:var(--lime)}
@@ -238,18 +237,6 @@ main h1{font-size:clamp(28px,3.4vw,44px)}
   </main>
 </div>
 
-<dialog id="paydlg" aria-labelledby="yt"><h2 id="yt">Créer un lien de paiement</h2>
-  <form id="payform">
-    <input type="hidden" name="request_id">
-    <div class="row2"><label>Nom du client<input name="full_name" minlength="3" maxlength="120" required></label><label>Téléphone<input name="phone" type="tel" minlength="8" maxlength="25" required></label></div>
-    <label><span>E-mail <small>(facultatif)</small></span><input name="email" type="email" maxlength="254"></label>
-    <label>Ce que le client paie<input name="label" minlength="3" maxlength="160" required placeholder="Ex. : Acompte site vitrine"></label>
-    <label>Montant en DT<input name="dt" inputmode="decimal" maxlength="10" required placeholder="Ex. : 375"></label>
-    <p class="msg err" id="ymsg" role="alert"></p>
-    <div class="acts" style="justify-content:flex-start"><button class="btn small" type="submit">Créer le lien</button><button class="btn line small" type="button" id="ycancel">Annuler</button></div>
-  </form>
-</dialog>
-
 <dialog id="jobdlg" aria-labelledby="jt"><h2 id="jt"></h2>
   <form id="jobform">
     <label>Titre du poste<input name="title" minlength="2" maxlength="120" required></label>
@@ -281,9 +268,6 @@ window.SUPABASE_CONFIG = {
     applications: { name: 'Candidatures', title: 'Candidatures', file: 'candidatures', empty: 'Aucune candidature pour le moment. Publiez une offre pour en recevoir.',
       st: { nouveau: 'Nouveau', entretien: 'Entretien', retenu: 'Retenu', refuse: 'Refusé' }, head: 'job_title',
       cols: [['Nom', 'full_name'], ['Offre', 'job_title'], ['E-mail', 'email'], ['Téléphone', 'phone'], ['Lien', 'link'], ['Message', 'message']] },
-    payments: { name: 'Paiements', title: 'Paiements', file: 'paiements', empty: 'Aucun paiement. Cliquez sur « Créer un lien de paiement », puis envoyez-le à votre client.',
-      st: { attente: 'En attente', paye: 'Payé', annule: 'Annulé' },
-      cols: [['Nom', 'full_name'], ['Objet', 'label'], ['Montant (DT)', 'dt'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Essai', 'essai'], ['Référence Flouci', 'flouci_id'], ['Payé le', 'paid_at']] },
     jobs: { name: 'Offres d’emploi', title: 'Offres d’emploi', file: 'offres', empty: 'Aucune offre. Cliquez sur « Ajouter une offre » pour créer la première.',
       st: { oui: 'Publiée', non: 'Brouillon' },
       cols: [['Titre', 'title'], ['Équipe', 'team'], ['Lieu', 'location'], ['Contrat', 'contract'], ['Description', 'description']] }
@@ -314,7 +298,7 @@ window.SUPABASE_CONFIG = {
     var res = await Promise.all(Object.keys(V).map(async function (t) {
       for (var all = [], f = 0; ; f += 1000) {
         var r = await db.from(t).select('*').order('created_at', { ascending: false }).order('id').range(f, f + 999);
-        if (r.error) throw r.error; all = all.concat(r.data); if (r.data.length < 1000) return [t, t === 'payments' ? all.map(payRow) : all];
+        if (r.error) throw r.error; all = all.concat(r.data); if (r.data.length < 1000) return [t, all];
       }
     })).catch(function (e) { console.error(e); return null; });
     if (!res) return say($('msg'), 'Chargement impossible. Cliquez sur Actualiser, ou relancez supabase-setup.sql si une table manque.', true);
@@ -389,7 +373,6 @@ window.SUPABASE_CONFIG = {
     Object.keys(S).forEach(function (k) { s.add(new Option(S[k], k, false, k === r.status)); });
     s.onchange = async function () { if (await save(r, { status: s.value })) draw(); else s.value = r.status; };
     c.append(s);
-    if (view === 'project_requests') c.append(make('button', 'Créer un lien de paiement', { type: 'button', className: 'link', onclick: function () { askPay(r); } }));
     if (r.cv_path) c.append(make('button', 'Télécharger le CV', { type: 'button', className: 'link', onclick: async function () {
       var x = await db.storage.from('cv').createSignedUrl(r.cv_path, 60, { download: 'CV ' + r.full_name.replace(/[^\p{L}\d ]/gu, '') + '.pdf' });
       if (x.error) return say($('msg'), 'CV introuvable. Réessayez.', true); make('a', null, { href: x.data.signedUrl }).click();
@@ -407,50 +390,20 @@ window.SUPABASE_CONFIG = {
       make('div', null), make('button', 'Modifier', { type: 'button', className: 'link', onclick: function () { edit(r); } }), make('div', null), del(r, r.title));
     el.append(a, make('p', r.description, { className: 'more', style: 'margin:0' }), c); return el;
   }
-  /* Paiements : le statut « Payé » vient seulement de Flouci */
-  function payRow(r) { r.dt = String(r.amount / 1000).replace('.', ','); r.essai = r.test ? 'oui' : ''; return r; }
-  function payment(r) {
-    var el = make('article', null, { className: 'item' }), a = make('div'), b = make('div'), c = make('div'), url = location.origin + '/payer?id=' + r.id, first = r.full_name.trim().split(/\s+/)[0];
-    a.append(make('h3', r.dt + ' DT'), make('small', date(r)), make('p', V.payments.st[r.status] + (r.test ? ' (essai, pas d’argent réel)' : ''), { className: 'state' + (r.status === 'paye' ? ' on' : '') }));
-    if (r.double_id) a.append(make('p', 'Payé deux fois : remboursez le paiement Flouci ' + r.double_id, { className: 'msg err' }));
-    b.append(make('b', r.label), make('div', r.full_name), make('a', r.phone, { href: 'tel:' + r.phone.replace(/[^\d+]/g, '') }));
-    if (r.email) b.append(make('a', r.email, { href: 'mailto:' + encodeURIComponent(r.email) }));
-    if (r.paid_at) b.append(make('small', 'Payé le ' + date({ created_at: r.paid_at }) + ', référence Flouci ' + r.flouci_id));
-    if (r.status === 'attente') {
-      b.append(make('a', 'Envoyer le lien sur WhatsApp', { target: '_blank', rel: 'noopener', href: 'https://wa.me/' + wa(r.phone) + '?text=' + encodeURIComponent('Bonjour ' + first + ', voici le lien pour payer ' + r.dt + ' DT à DigiVizo (' + r.label + ') : ' + url) }));
-      c.append(make('button', 'Copier le lien', { type: 'button', className: 'btn line small', onclick: function () { navigator.clipboard.writeText(url).then(function () { say($('msg'), 'Lien copié.'); }, function () { say($('msg'), url); }); } }), make('div'),
-        make('button', 'Annuler le lien', { type: 'button', className: 'link', onclick: async function () { if (await save(r, { status: 'annule' })) draw(); } }), make('div'));
-    }
-    if (r.status !== 'paye' || r.test) c.append(del(r, r.label + ', ' + r.dt + ' DT'));
-    el.append(a, b, c); return el;
-  }
-  function askPay(r) {
-    var f = $('payform').elements; $('payform').reset(); say($('ymsg'), ''); f.request_id.value = r ? r.id : '';
-    if (r) { f.full_name.value = r.full_name; f.phone.value = r.phone; f.email.value = r.email; f.label.value = r.project_name.slice(0, 160); } $('paydlg').showModal();
-  }
-  $('ycancel').onclick = function () { $('paydlg').close(); };
-  $('payform').onsubmit = async function (e) {
-    e.preventDefault(); var f = this.elements, n = Math.round(parseFloat(f.dt.value.replace(/\s/g, '').replace(',', '.')) * 1000), b = this.querySelector('[type=submit]');
-    if (!/^[\d\s]+([.,]\d{1,3})?$/.test(f.dt.value.trim()) || !(n >= 1000 && n <= 20000000)) return say($('ymsg'), 'Écrivez un montant entre 1 et 20 000 DT.', true);
-    b.disabled = true; var r = await db.from('payments').insert({ label: f.label.value.trim(), amount: n, full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), request_id: f.request_id.value || null }).select(); b.disabled = false;
-    if (r.error || !r.data.length) { console.error(r.error); return say($('ymsg'), 'Lien non créé. Vérifiez les champs et réessayez.', true); }
-    data.payments.unshift(payRow(r.data[0])); $('paydlg').close(); view = 'payments'; filter = ''; $('q').value = ''; draw(); say($('msg'), 'Lien créé. Envoyez-le à votre client avec « Envoyer le lien sur WhatsApp ».');
-  };
-  var ITEM = { jobs: job, payments: payment };
   function chip(text, on, fn) { var b = make('button', text, { type: 'button', onclick: fn }); b.setAttribute('aria-pressed', String(on)); return b; }
   function draw() {
     var v = V[view], rows = data[view], s = shown();
-    $('title').textContent = v.title; $('add').hidden = !ITEM[view]; $('add').textContent = view === 'payments' ? 'Créer un lien de paiement' : 'Ajouter une offre';
+    $('title').textContent = v.title; $('add').hidden = view !== 'jobs';
     $('views').replaceChildren.apply($('views'), Object.keys(V).map(function (k) { return chip(V[k].name, k === view, function () { view = k; filter = ''; $('q').value = ''; say($('msg'), ''); draw(); }); }));
     $('tabs').replaceChildren.apply($('tabs'), [''].concat(Object.keys(v.st)).map(function (k) { return chip((k ? v.st[k] : 'Tout') + ' ' + rows.filter(function (r) { return !k || stateOf(r) === k; }).length, k === filter, function () { filter = k; draw(); }); }));
-    $('list').replaceChildren.apply($('list'), s.length ? s.map(ITEM[view] || person) : [make('p', rows.length ? 'Aucun résultat pour cette recherche.' : v.empty, { className: 'intro' })]);
+    $('list').replaceChildren.apply($('list'), s.length ? s.map(view === 'jobs' ? job : person) : [make('p', rows.length ? 'Aucun résultat pour cette recherche.' : v.empty, { className: 'intro' })]);
   }
 
   function edit(r) {
     var f = $('jobform').elements; editing = r; $('jt').textContent = r ? 'Modifier l’offre' : 'Ajouter une offre'; say($('jmsg'), '');
     ['title', 'team', 'location', 'contract', 'description'].forEach(function (k) { f[k].value = r ? r[k] : ''; }); f.published.checked = r ? r.published : true; $('jobdlg').showModal();
   }
-  $('add').onclick = function () { view === 'payments' ? askPay(null) : edit(null); }; $('jcancel').onclick = function () { $('jobdlg').close(); };
+  $('add').onclick = function () { edit(null); }; $('jcancel').onclick = function () { $('jobdlg').close(); };
   $('jobform').onsubmit = async function (e) {
     e.preventDefault(); var f = this.elements, row = { published: f.published.checked }, b = this.querySelector('[type=submit]');
     ['title', 'team', 'location', 'contract', 'description'].forEach(function (k) { row[k] = f[k].value.trim(); });
@@ -462,8 +415,8 @@ window.SUPABASE_CONFIG = {
 
   $('csv').onclick = function () {
     function cell(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v) && !/^\+[\d\s().-]+$/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
-    var c = V[view].cols, out = [['Date'].concat(c.map(function (x) { return x[0]; }), 'Statut', ITEM[view] ? [] : 'Notes')].concat(shown().map(function (r) {
-      return [date(r)].concat(c.map(function (x) { return r[x[1]]; }), V[view].st[stateOf(r)], ITEM[view] ? [] : r.notes);
+    var c = V[view].cols, out = [['Date'].concat(c.map(function (x) { return x[0]; }), 'Statut', view === 'jobs' ? [] : 'Notes')].concat(shown().map(function (r) {
+      return [date(r)].concat(c.map(function (x) { return r[x[1]]; }), V[view].st[stateOf(r)], view === 'jobs' ? [] : r.notes);
     })).map(function (l) { return l.map(cell).join(';'); }).join('\r\n');
     var u = URL.createObjectURL(new Blob(['\ufeff' + out], { type: 'text/csv;charset=utf-8' })); make('a', null, { href: u, download: V[view].file + '.csv' }).click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
   };
