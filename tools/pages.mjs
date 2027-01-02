@@ -114,7 +114,7 @@ for (const p of PAGES) {
   }
   h += `<section class="paper"><div class="wrap"><h2>Comment ça se passe</h2><ol class="steps">${p.steps.map(x => `<li><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></div></section>\n`;
   h += `<section><div class="wrap two"><h2>Questions fréquentes</h2><div class="acc">${p.faq.map(x => `<details><summary><h3>${x[0]}</h3></summary><p class="txt">${x[1]}</p></details>`).join('')}</div></div></section>\n`;
-  h += `<section class="contact"><div class="wrap join end"><div><h2>Parlons de votre projet</h2><div class="who"><img src="/assets/logo-v1.png" alt="" width="52" height="52"><p><span>Votre interlocuteur</span><b>Ahmed, fondateur de DigiVizo</b><span>Ahmed lit votre demande et vous répond.</span></p></div></div>${acts}</div></section>\n` + foot;
+  h += `<section class="contact"><div class="wrap join end"><h2>Parlons de votre projet</h2>${acts}</div></section>\n` + foot;
   fs.writeFileSync(p.slug + '.html', h);
 }
 fs.writeFileSync('404.html', head('Page introuvable | DigiVizo Agency', 'Cette page n’existe pas ou a changé d’adresse.', '') + `<div class="hero page"><div class="wrap"><h1>Cette page n’existe pas</h1><p class="sub">Elle a peut-être changé d’adresse. Revenez à l’accueil ou écrivez-nous.</p><div class="acts"><a class="btn" href="/">Retour à l’accueil</a><a class="btn line" href="https://wa.me/21626662150" target="_blank" rel="noopener">WhatsApp</a></div></div></div>\n` + foot);
