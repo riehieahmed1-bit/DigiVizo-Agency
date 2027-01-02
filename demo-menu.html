@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Démonstration de menu QR | DigiVizo Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Exemple de menu QR pour restaurant, créé par DigiVizo Agency.">
+<meta name="theme-color" content="#123B2C">
+<link rel="icon" href="/assets/logo-v1.png">
+<link rel="preload" href="/assets/archivo-v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Restaurant fictif : sert seulement à montrer un menu QR. Plats et prix : liste M, plus bas. */
+@font-face{font-family:"Archivo";src:url(/assets/archivo-v1.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--g:#123B2C;--r:#C8321F;--l:#DCE4DF;--m:#55645C}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:#14211B;font:400 16px/1.5 Archivo,system-ui,sans-serif;padding-bottom:110px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+h1,h2,h3,p{margin:0}.w{width:min(680px,100% - 36px);margin-inline:auto}
+.demo{background:#0A0F2E;color:#fff;font-size:14px}.demo .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px}.demo a{color:#fff;font-weight:600;text-underline-offset:3px;white-space:nowrap;padding:10px 0}
+header{background:var(--g);color:#fff;padding:26px 0 30px}
+header .w{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+h1{font-size:clamp(40px,12vw,64px);font-weight:800;font-stretch:62%;line-height:.95;text-transform:uppercase}
+header p{margin-top:10px;color:#C9DBD1}
+#lg{min-height:44px;padding:0 16px;border:1.5px solid #6F9482;border-radius:99px;background:none;color:#fff;font-weight:600;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--l)}
+nav .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:16px 0 13px;color:var(--m);font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}nav a.on{color:#14211B;border-color:var(--r)}
+h2{margin:34px 0 4px;font-size:32px;font-weight:800;font-stretch:62%;text-transform:uppercase;color:var(--g)}
+.d{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--l)}
+.d h3{font-size:18px;font-weight:700}.d p{color:var(--m);font-size:15px}.d b{display:block;margin-top:5px}
+.q{display:flex;align-items:center;gap:4px}.q span{min-width:26px;text-align:center;font-weight:700}
+.q button{width:44px;height:44px;border:1.5px solid var(--l);border-radius:50%;background:#fff;font-size:22px;line-height:1}.q .p{background:var(--g);border-color:var(--g);color:#fff}
+.cart{position:fixed;inset:auto 0 0;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--l);z-index:6}
+.go{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 20px;border:0;border-radius:14px;background:var(--r);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+dialog{width:min(440px,100% - 32px);padding:26px;border:0;border-radius:20px;color:#14211B}dialog::backdrop{background:rgba(8,20,15,.7)}
+dialog h2{margin:0 0 10px;font-size:30px;line-height:1.1}dialog pre{margin:16px 0;padding:14px;border-radius:12px;background:#DCF8C6;font:inherit;white-space:pre-wrap}
+dialog .go{justify-content:center;text-align:center;background:#FF6A3D;color:#0A0F2E}dialog .x{width:100%;min-height:48px;margin-top:8px;border:0;background:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><span id="dm"></span><a href="/menu-qr-restaurant-tunisie" id="dl"></a></div></div>
+<header><div class="w"><div><h1 id="nm"></h1><p id="tb"></p></div><button id="lg" type="button"></button></div></header>
+<nav aria-label="Menu"><div class="w" id="nv"></div></nav>
+<main class="w" id="ls"></main>
+<div class="cart" id="ct" hidden><div class="w"><button class="go" id="go" type="button"><span id="gt"></span><bdi id="gp"></bdi></button></div></div>
+<dialog id="dg"><h2 id="dt"></h2><p id="dx"></p><pre id="dp"></pre><a class="go" id="dw" target="_blank" rel="noopener"></a><button class="x" id="dc" type="button"></button></dialog>
+<script>
+(function () {
+  var M = [
+    ['Entrées', 'المقبلات', [['Brik à l’œuf', 'Thon, persil, câpres', 5, 'بريك بالعظمة', 'تن، معدنوس، كبار'], ['Salade méchouia', 'Poivrons et tomates grillés, huile d’olive', 7, 'سلاطة مشوية', 'فلفل وطماطم مشوية، زيت زيتون'], ['Chorba', 'Soupe à l’orge et à l’agneau', 6, 'شربة', 'شربة شعير بلحم العلوش']]],
+    ['Plats', 'الأطباق', [['Couscous à l’agneau', 'Légumes de saison, pois chiches', 22, 'كسكسي بالعلوش', 'خضر الموسم وحمص'], ['Ojja merguez', 'Œufs, tomate, harissa', 15, 'عجة مرقاز', 'عظم، طماطم، هريسة'], ['Poisson grillé', 'Selon l’arrivage, frites et salade', 28, 'حوت مشوي', 'حسب الصيد، بطاطا وسلاطة']]],
+    ['Desserts', 'الحلويات', [['Makroudh', 'Dattes et miel, 3 pièces', 5, 'مقروض', 'تمر وعسل، 3 قطع'], ['Assida zgougou', 'Crème et fruits secs', 9, 'عصيدة زقوقو', 'كريمة وفواكه جافة']]],
+    ['Boissons', 'المشروبات', [['Citronnade', 'Maison, à la menthe', 5, 'سيتروناد', 'محضرة في الدار، بالنعناع'], ['Thé à la menthe', 'Avec pignons', 4, 'تاي بالنعناع', 'بالبندق'], ['Eau minérale', '1 litre', 2, 'ماء معدني', '1 لتر']]]];
+  var S = {
+    fr: { dm: 'Démonstration : restaurant fictif', dl: 'Retour à DigiVizo', nm: 'Votre restaurant', tb: 'Table 5. Choisissez, puis commandez.', lg: 'عربي', go: 'Commander', dt: 'Voici ce que vous recevriez', dx: 'Dans votre restaurant, cette commande arriverait sur votre WhatsApp. Ici, rien n’est envoyé.', dw: 'Je veux ce menu pour mon restaurant', dc: 'Continuer la démonstration', h: 'Nouvelle commande, table 5', t: 'Total', p: 'Ajouter', l: 'Retirer', w: 'Bonjour DigiVizo, j’ai essayé votre menu QR. Je voudrais un devis pour mon restaurant.' },
+    ar: { dm: 'عرض تجريبي: مطعم خيالي', dl: 'العودة إلى DigiVizo', nm: 'مطعمك', tb: 'الطاولة 5. اختر ثم اطلب.', lg: 'Français', go: 'اطلب', dt: 'هذا ما سيصلك', dx: 'في مطعمك، يصل هذا الطلب إلى واتساب الخاص بك. هنا لا يُرسل أي شيء.', dw: 'أريد هذه القائمة لمطعمي', dc: 'مواصلة التجربة', h: 'طلب جديد، الطاولة 5', t: 'المجموع', p: 'أضف', l: 'أزل', w: 'مرحبًا DigiVizo، جربت قائمة الطعام بالـ QR. أريد عرض سعر لمطعمي.' }
+  };
+  var $ = function (i) { return document.getElementById(i); }, n = {}, L = 'fr';
+  try { if (localStorage.getItem('dv-lang') === 'ar') L = 'ar'; } catch (e) {}
+  function dt(x) { return x + (L === 'ar' ? ' د.ت' : ' DT'); }
+  function name(d) { return d[L === 'ar' ? 3 : 0]; }
+  function each(f) { M.forEach(function (c, i) { c[2].forEach(function (d, j) { f(d, i + '-' + j); }); }); }
+  function total() { var t = 0, q = 0; each(function (d, k) { var x = n[k] || 0; t += x * d[2]; q += x; }); $('ct').hidden = !q; $('gt').textContent = S[L].go + ' (' + q + ')'; $('gp').textContent = dt(t); return t; }
+  function draw() {
+    var s = S[L]; document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+    ['dm', 'dl', 'nm', 'tb', 'lg', 'dt', 'dx', 'dw', 'dc'].forEach(function (k) { $(k).textContent = s[k]; });
+    $('dw').href = 'https://wa.me/21626662150?text=' + encodeURIComponent(s.w);
+    $('nv').innerHTML = M.map(function (c, i) { return '<a href="#c' + i + '"' + (i ? '' : ' class="on"') + '>' + c[L === 'ar' ? 1 : 0] + '</a>'; }).join('');
+    $('ls').innerHTML = M.map(function (c, i) { return '<section id="c' + i + '"><h2>' + c[L === 'ar' ? 1 : 0] + '</h2>' + c[2].map(function (d, j) { var k = i + '-' + j, q = n[k] || 0; return '<div class="d"><div><h3>' + name(d) + '</h3><p>' + d[L === 'ar' ? 4 : 1] + '</p><b><bdi>' + dt(d[2]) + '</bdi></b></div><div class="q" data-k="' + k + '"><button type="button" class="m" aria-label="' + s.l + ' ' + name(d) + '"' + (q ? '' : ' hidden') + '>−</button><span aria-live="polite"' + (q ? '' : ' hidden') + '>' + q + '</span><button type="button" class="p" aria-label="' + s.p + ' ' + name(d) + '">+</button></div></div>'; }).join('') + '</section>'; }).join('');
+    total(); spy();
+  }
+  function spy() { if (!window.IntersectionObserver) return; var o = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) document.querySelectorAll('#nv a').forEach(function (a) { a.classList.toggle('on', a.hash === '#' + e.target.id); }); }); }, { rootMargin: '-25% 0px -70% 0px' }); document.querySelectorAll('#ls section').forEach(function (x) { o.observe(x); }); }
+  $('ls').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return; var q = b.parentNode, k = q.dataset.k; n[k] = Math.max(0, (n[k] || 0) + (b.className === 'p' ? 1 : -1));
+    q.children[1].textContent = n[k]; q.children[0].hidden = q.children[1].hidden = !n[k]; if (!n[k]) q.children[2].focus(); total();
+  };
+  $('lg').onclick = function () { L = L === 'ar' ? 'fr' : 'ar'; draw(); };
+  $('go').onclick = function () { var o = [S[L].h, '']; each(function (d, k) { if (n[k]) o.push(n[k] + ' x ' + name(d) + ' : ' + dt(n[k] * d[2])); }); o.push('', S[L].t + ' : ' + dt(total())); $('dp').textContent = o.join('\n'); $('dg').showModal(); };
+  $('dc').onclick = function () { $('dg').close(); };
+  draw();
+})();
+</script>
+</body>
+</html>
