@@ -148,6 +148,7 @@ section{padding:clamp(72px,9vw,130px) 0}
 .try>div{padding-bottom:36px;align-self:center}.qr{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:15px;color:#D3DBFF}.qr img{border-radius:10px}
 .shot{align-self:end;width:100%;height:auto;max-height:540px;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;border:7px solid var(--dark);border-bottom:0}
 .sub3{margin-top:44px}.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}.strip img{width:100%;height:auto;border-radius:14px}
+.who{display:flex;align-items:center;gap:16px;margin-top:34px}.who b,.who span{display:block}.who b{font-size:19px;line-height:1.35}.who span{color:#DDE3FF;font-size:15px}.join .who{margin-top:22px}
 .next{margin-top:34px}.next ol{margin:10px 0 0;padding-inline-start:22px;color:#DDE3FF}.next li{margin:6px 0}
 @media(max-width:980px){.proof{grid-template-columns:1fr}.reel{width:100%;max-width:400px;margin-inline:auto}.strip{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.try{grid-template-columns:1fr;gap:0}.try>div{padding-bottom:28px}.qr{display:none}.shot{max-height:400px;width:min(290px,100%);margin-inline:auto}}
@@ -280,6 +281,9 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 ["Nous précisons votre besoin ensemble.","We clarify what you need together.","نحدد حاجتك معًا."],
 ["Vous recevez un devis écrit, et vous décidez.","You receive a written quote, and you decide.","تستلم عرض سعر مكتوبًا، وأنت تقرر."],
 ["Menu QR pour restaurant","QR menu for restaurants","قائمة QR للمطاعم"],
+["Votre interlocuteur","Your contact","من سيجيبك"],
+["Ahmed, fondateur de DigiVizo","Ahmed, founder of DigiVizo","أحمد، مؤسس DigiVizo"],
+["Ahmed lit votre demande et vous répond.","Ahmed reads your request and replies to you.","أحمد يقرأ طلبك ويجيبك."],
 ["Packs","Packages","الباقات"],
 ["Des packs clairs, des prix affichés","Clear packages, prices on display","باقات واضحة وأسعار معلنة"],
 ["Choisissez votre besoin, comparez, puis écrivez-nous. Nous confirmons le contenu avec vous avant de commencer.","Pick what you need, compare, then message us. We confirm the details with you before starting.","اختر ما تحتاجه، قارن، ثم راسلنا. نؤكد معك المحتوى قبل أن نبدأ."],
@@ -769,6 +773,7 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
   <div><h2>Parlons de votre croissance</h2><p class="sub">Décrivez votre activité en quelques lignes. Nous revenons vers vous avec des pistes concrètes, sans engagement.</p>
     <a class="btn" href="tel:+21626662150">Appeler le 26 662 150</a>
     <div class="links soc"><a href="https://wa.me/21626662150" target="_blank" rel="noopener" aria-label="WhatsApp : 26 662 150"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg><bdi dir="ltr">26 662 150</bdi></a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener" aria-label="Facebook : DigiVizo Agency"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg><bdi dir="ltr">DigiVizo Agency</bdi></a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener" aria-label="Instagram : @digivizoagency"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg><bdi dir="ltr">@digivizoagency</bdi></a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener" aria-label="TikTok : @digivizoagency"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg><bdi dir="ltr">@digivizoagency</bdi></a></div>
+    <div class="who"><img src="/assets/logo-v1.png" alt="" width="52" height="52"><p><span>Votre interlocuteur</span><b>Ahmed, fondateur de DigiVizo</b><span>Ahmed lit votre demande et vous répond.</span></p></div>
     <div class="next"><h3>Après votre demande</h3><ol><li>Nous vous contactons par téléphone ou sur WhatsApp.</li><li>Nous précisons votre besoin ensemble.</li><li>Vous recevez un devis écrit, et vous décidez.</li></ol></div></div>
   <form class="form" data-table="project_requests" data-ok="Merci ! Votre demande est enregistrée. Nous vous recontactons rapidement." novalidate>
       <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
