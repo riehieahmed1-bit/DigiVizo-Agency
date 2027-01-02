@@ -139,19 +139,6 @@ section{padding:clamp(72px,9vw,130px) 0}
 .contact .sub{margin:20px 0 28px;font-size:19px;color:#DDE3FF;max-width:28em}
 .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px}
 .links a{text-underline-offset:4px}
-/* Créations, engagements, suite de la demande */
-.proof{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;margin-top:clamp(32px,4vw,56px)}
-.reel{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:9/16}.reel video{display:block;width:100%;height:100%;object-fit:cover}
-.reel button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border:0;border-radius:50%;background:var(--lime);color:var(--dark);cursor:pointer}.reel button svg{width:42px;height:42px;display:block;margin:auto}
-.reel p{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,#080C22 48%);pointer-events:none}.reel p b,.reel p span{display:block}.reel p span{color:#DCE1F2;font-size:15px}.reel.on button,.reel.on p{display:none}
-.try{display:grid;grid-template-columns:1fr minmax(0,290px);gap:32px;border-radius:24px;background:#1F35B8;overflow:hidden;padding:clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px) 0}.try h3{font-size:clamp(25px,2.7vw,38px)}.try p{margin:16px 0 24px;color:#D3DBFF}
-.try>div{padding-bottom:36px;align-self:center}.qr{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:15px;color:#D3DBFF}.qr img{border-radius:10px}
-.shot{align-self:end;width:100%;height:auto;max-height:540px;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;border:7px solid var(--dark);border-bottom:0}
-.sub3{margin-top:44px}.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}.strip img{width:100%;height:auto;border-radius:14px}
-.next{margin-top:34px}.next ol{margin:10px 0 0;padding-inline-start:22px;color:#DDE3FF}.next li{margin:6px 0}
-@media(max-width:980px){.proof{grid-template-columns:1fr}.reel{width:100%;max-width:400px;margin-inline:auto}.strip{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){.try{grid-template-columns:1fr;gap:0}.try>div{padding-bottom:28px}.qr{display:none}.shot{max-height:400px;width:min(290px,100%);margin-inline:auto}}
-
 /* Logos des réseaux : /assets/reseaux-v1.svg */
 .sn{flex:none;width:24px;height:24px;padding:5px;border-radius:7px;fill:#fff}
 .sn.wa{background:#25D366}.sn.fb{background:#0866FF}.sn.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)}.sn.tk{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -246,40 +233,6 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 ["Création de site web","Website creation","إنشاء موقع إلكتروني"],
 ["Gestion des réseaux sociaux","Social media management","إدارة وسائل التواصل"],
 ["Site web pour dentiste","Website for dentists","موقع لطبيب الأسنان"],
-["Jugez sur pièces","See for yourself","احكم بنفسك"],
-["Nos propres créations et une démonstration à essayer. Ce ne sont pas des commandes de clients : nous préférons vous le dire.","Our own creations and a demo you can try. These are not client orders, and we would rather tell you so.","أعمالنا الخاصة وعرض تجريبي يمكنك تجربته. ليست طلبات زبائن، ونفضّل أن نقول لك ذلك."],
-["Notre vidéo de présentation","Our showreel","فيديو تقديمي لنا"],
-["23 secondes, avec le son","23 seconds, with sound","23 ثانية، مع الصوت"],
-["Lire la vidéo","Play the video","شغّل الفيديو"],
-["Un menu QR que vous pouvez essayer","A QR menu you can try","قائمة QR يمكنك تجربتها"],
-["Ouvrez-le sur votre téléphone, ajoutez des plats et voyez la commande que recevrait le restaurant.","Open it on your phone, add dishes and see the order the restaurant would receive.","افتحها على هاتفك، أضف أطباقًا وشاهد الطلب الذي يصل إلى المطعم."],
-["Essayer le menu","Try the menu","جرّب القائمة"],
-["Ou scannez ce code avec votre téléphone","Or scan this code with your phone","أو امسح هذا الرمز بهاتفك"],
-["Nos visuels pour six métiers","Our visuals for six trades","تصاميمنا لستة قطاعات"],
-["Visuel DigiVizo pour un restaurant","DigiVizo visual for a restaurant","تصميم DigiVizo لـمطعم"],
-["Visuel DigiVizo pour une agence immobilière","DigiVizo visual for an estate agency","تصميم DigiVizo لـوكالة عقارية"],
-["Visuel DigiVizo pour un salon de coiffure","DigiVizo visual for a hair salon","تصميم DigiVizo لـصالون حلاقة"],
-["Visuel DigiVizo pour une boutique de mode","DigiVizo visual for a fashion shop","تصميم DigiVizo لـمتجر أزياء"],
-["Visuel DigiVizo pour une auto-école","DigiVizo visual for a driving school","تصميم DigiVizo لـمدرسة سياقة"],
-["Visuel DigiVizo pour une boutique en ligne","DigiVizo visual for an online shop","تصميم DigiVizo لـمتجر إلكتروني"],
-["Un devis écrit avant de commencer","A written quote before we start","عرض سعر مكتوب قبل البدء"],
-["Contenu, délai et prix : tout est écrit. Aucun travail ne démarre sans votre accord.","Content, timing and price: everything is in writing. No work starts without your agreement.","المحتوى والمدة والسعر: كل شيء مكتوب. لا يبدأ أي عمل دون موافقتك."],
-["Des prix visibles avant de nous écrire","Prices you can see before you write","أسعار تراها قبل أن تراسلنا"],
-["Les 9 packs sont affichés sur cette page, avec ce qu’ils contiennent.","All 9 packages are shown on this page, with what they include.","الباقات التسع معروضة في هذه الصفحة مع محتواها."],
-["Votre budget publicitaire reste séparé","Your ad budget stays separate","ميزانية إعلاناتك منفصلة"],
-["Ce que vous payez à Meta n’est pas mélangé à ce que vous nous payez.","What you pay Meta is not mixed with what you pay us.","ما تدفعه لـMeta لا يختلط بما تدفعه لنا."],
-["Pas de fausse promesse","No false promises","لا وعود كاذبة"],
-["Personne ne peut garantir un nombre de clients. Nous vous montrons les chiffres, bons ou mauvais.","Nobody can guarantee a number of customers. We show you the figures, good or bad.","لا أحد يستطيع ضمان عدد من الزبائن. نعرض لك الأرقام، جيدة كانت أو سيئة."],
-["Un premier échange sans engagement","A first talk with no commitment","محادثة أولى دون التزام"],
-["Vous posez vos questions, vous comparez, puis vous décidez.","You ask your questions, compare, then decide.","تسأل وتقارن ثم تقرر."],
-["Vos coordonnées restent chez nous","Your details stay with us","بياناتك تبقى عندنا"],
-["Elles servent à vous répondre. Nous ne les vendons pas.","We use them to reply to you. We do not sell them.","نستعملها للرد عليك فقط ولا نبيعها."],
-["Ce que vous pouvez exiger de nous","What you can expect from us","ما يحق لك أن تطلبه منا"],
-["Après votre demande","After your request","بعد إرسال طلبك"],
-["Nous vous contactons par téléphone ou sur WhatsApp.","We contact you by phone or on WhatsApp.","نتصل بك هاتفيًا أو على واتساب."],
-["Nous précisons votre besoin ensemble.","We clarify what you need together.","نحدد حاجتك معًا."],
-["Vous recevez un devis écrit, et vous décidez.","You receive a written quote, and you decide.","تستلم عرض سعر مكتوبًا، وأنت تقرر."],
-["Menu QR pour restaurant","QR menu for restaurants","قائمة QR للمطاعم"],
 ["Packs","Packages","الباقات"],
 ["Des packs clairs, des prix affichés","Clear packages, prices on display","باقات واضحة وأسعار معلنة"],
 ["Choisissez votre besoin, comparez, puis écrivez-nous. Nous confirmons le contenu avec vous avant de commencer.","Pick what you need, compare, then message us. We confirm the details with you before starting.","اختر ما تحتاجه، قارن، ثم راسلنا. نؤكد معك المحتوى قبل أن نبدأ."],
@@ -749,18 +702,12 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
   <h2>Six métiers, un seul interlocuteur</h2><p class="intro">Ouvrez un service pour voir ce que nous faisons, ce que vous recevez et ce que cela change pour vous.</p>
   <div class="acc big" id="sv"></div>
 </div></section>
-<section id="creations"><div class="wrap"><h2>Jugez sur pièces</h2><p class="intro">Nos propres créations et une démonstration à essayer. Ce ne sont pas des commandes de clients : nous préférons vous le dire.</p>
-  <div class="proof">
-    <div class="reel"><video id="reel" src="/assets/showreel-v1.mp4" poster="/assets/showreel-v1.webp" preload="none" playsinline width="720" height="1280"></video><button type="button" id="reelBtn" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><p><b>Notre vidéo de présentation</b><span>23 secondes, avec le son</span></p></div>
-    <div class="try"><div><h3>Un menu QR que vous pouvez essayer</h3><p>Ouvrez-le sur votre téléphone, ajoutez des plats et voyez la commande que recevrait le restaurant.</p><a class="btn" href="/demo-menu">Essayer le menu</a><div class="qr"><img src="/assets/qr-demo-v1.svg" alt="" width="104" height="104" loading="lazy"><span>Ou scannez ce code avec votre téléphone</span></div></div><img class="shot" src="/assets/demo-menu-v1.webp" alt="" width="390" height="760" loading="lazy"></div>
-  </div>
-  <h3 class="sub3">Nos visuels pour six métiers</h3><div class="strip"><img src="/assets/creation-restaurant-v1.webp" alt="Visuel DigiVizo pour un restaurant" width="480" height="480" loading="lazy"><img src="/assets/creation-immobilier-v1.webp" alt="Visuel DigiVizo pour une agence immobilière" width="480" height="480" loading="lazy"><img src="/assets/creation-beaute-v1.webp" alt="Visuel DigiVizo pour un salon de coiffure" width="480" height="480" loading="lazy"><img src="/assets/creation-mode-v1.webp" alt="Visuel DigiVizo pour une boutique de mode" width="480" height="480" loading="lazy"><img src="/assets/creation-autoecole-v1.webp" alt="Visuel DigiVizo pour une auto-école" width="480" height="480" loading="lazy"><img src="/assets/creation-ecommerce-v1.webp" alt="Visuel DigiVizo pour une boutique en ligne" width="480" height="480" loading="lazy"></div></div></section>
-<section id="packs" style="padding-top:0"><div class="wrap"><h2>Des packs clairs, des prix affichés</h2><p class="intro">Choisissez votre besoin, comparez, puis écrivez-nous. Nous confirmons le contenu avec vous avant de commencer.</p>
+<section id="packs"><div class="wrap"><h2>Des packs clairs, des prix affichés</h2><p class="intro">Choisissez votre besoin, comparez, puis écrivez-nous. Nous confirmons le contenu avec vous avant de commencer.</p>
   <div class="chips tabs" id="pt" role="group" aria-label="Type de pack"></div><div class="packs" id="pk"></div><p class="packnote" id="pn" role="status"></p></div></section>
 <section id="secteurs" style="padding-top:0"><div class="wrap"><h2>Les secteurs que nous accompagnons</h2><div class="pairs" id="il"></div></div></section>
 <section id="exemples" style="padding-top:0"><div class="wrap"><h2>À quoi ressemble une campagne</h2><p class="intro">Trois scénarios types, pour vous donner une idée concrète de notre façon de travailler.</p><div class="cases" id="cs"></div></div></section>
 <section id="methode" class="paper"><div class="wrap"><h2>Notre méthode, étape par étape</h2><ol class="steps" id="pg"></ol></div></section>
-<section id="pourquoi"><div class="wrap"><h2>Ce que vous pouvez exiger de nous</h2><div class="pairs" id="wh"></div></div></section>
+<section id="pourquoi"><div class="wrap two"><h2>Pourquoi travailler avec nous</h2><div class="acc" id="wh"></div></div></section>
 <section id="conseils" class="paper"><div class="wrap"><h2>Conseils pratiques</h2>
   <div class="find"><input id="q" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article"><div class="chips" id="cf"></div></div>
   <div class="arts" id="ag"></div><p class="msg" id="ac" role="status"></p></div></section>
@@ -768,14 +715,13 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
 <section id="contact" class="contact"><div class="wrap two">
   <div><h2>Parlons de votre croissance</h2><p class="sub">Décrivez votre activité en quelques lignes. Nous revenons vers vous avec des pistes concrètes, sans engagement.</p>
     <a class="btn" href="tel:+21626662150">Appeler le 26 662 150</a>
-    <div class="links soc"><a href="https://wa.me/21626662150" target="_blank" rel="noopener" aria-label="WhatsApp : 26 662 150"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg><bdi dir="ltr">26 662 150</bdi></a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener" aria-label="Facebook : DigiVizo Agency"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg><bdi dir="ltr">DigiVizo Agency</bdi></a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener" aria-label="Instagram : @digivizoagency"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg><bdi dir="ltr">@digivizoagency</bdi></a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener" aria-label="TikTok : @digivizoagency"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg><bdi dir="ltr">@digivizoagency</bdi></a></div>
-    <div class="next"><h3>Après votre demande</h3><ol><li>Nous vous contactons par téléphone ou sur WhatsApp.</li><li>Nous précisons votre besoin ensemble.</li><li>Vous recevez un devis écrit, et vous décidez.</li></ol></div></div>
+    <div class="links soc"><a href="https://wa.me/21626662150" target="_blank" rel="noopener" aria-label="WhatsApp : 26 662 150"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg><bdi dir="ltr">26 662 150</bdi></a><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener" aria-label="Facebook : DigiVizo Agency"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg><bdi dir="ltr">DigiVizo Agency</bdi></a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener" aria-label="Instagram : @digivizoagency"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg><bdi dir="ltr">@digivizoagency</bdi></a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener" aria-label="TikTok : @digivizoagency"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg><bdi dir="ltr">@digivizoagency</bdi></a></div></div>
   <form class="form" data-table="project_requests" data-ok="Merci ! Votre demande est enregistrée. Nous vous recontactons rapidement." novalidate>
       <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2"><label>Nom et prénom<input name="full_name" autocomplete="name" minlength="3" maxlength="120" required data-msg="Indiquez votre nom et prénom."></label>
       <label>Téléphone<input name="phone" type="tel" autocomplete="tel" pattern="[+0-9 \(\).\-]{8,25}" maxlength="25" required placeholder="+216" data-msg="Indiquez un numéro de téléphone valide."></label></div>
       <label><span>Adresse e-mail <small>(facultatif)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" data-msg="Indiquez une adresse e-mail valide."></label>
-      <label>Votre besoin<select name="project_name" required data-msg="Choisissez votre besoin."><option value="">Choisissez</option><option value="Sites web">Sites web</option><option value="Réseaux sociaux">Réseaux sociaux</option><option value="Publicité Facebook et Instagram">Publicité Facebook et Instagram</option><option value="Création de contenu">Création de contenu</option><option value="SEO &amp; croissance organique">SEO &amp; croissance organique</option><option value="Menu QR pour restaurant">Menu QR pour restaurant</option><option value="Autre besoin">Autre besoin</option></select></label>
+      <label>Votre besoin<select name="project_name" required data-msg="Choisissez votre besoin."><option value="">Choisissez</option><option value="Sites web">Sites web</option><option value="Réseaux sociaux">Réseaux sociaux</option><option value="Publicité Facebook et Instagram">Publicité Facebook et Instagram</option><option value="Création de contenu">Création de contenu</option><option value="SEO &amp; croissance organique">SEO &amp; croissance organique</option><option value="Autre besoin">Autre besoin</option></select></label>
       <label id="packField" hidden>Offre choisie<select name="pack" required disabled data-msg="Choisissez une offre."></select></label>
       <label><span>Message <small>(facultatif)</small></span><textarea name="message" maxlength="880" placeholder="Vos besoins, votre budget ou vos délais"></textarea></label>
       <div class="cap"></div>
@@ -788,7 +734,7 @@ html[dir=rtl] input[type=file]::file-selector-button{margin:0 0 0 12px}
   <div class="foot">
     <div><img src="/assets/logo-v1.png" alt="Logo DigiVizo Agency"><p>Publicité, réseaux sociaux, sites web et données, réunis pour vous amener des clients.</p></div>
     <div><b>Agence</b><a href="#services">Services</a><a href="#packs">Packs</a><a href="#methode">Méthode</a><a href="#conseils">Conseils</a><a href="/carrieres">Carrières</a></div>
-    <div><b>Nos offres</b><a href="/creation-site-web-tunisie">Création de site web</a><a href="/publicite-facebook-instagram-tunisie">Publicité Facebook et Instagram</a><a href="/gestion-reseaux-sociaux-tunisie">Gestion des réseaux sociaux</a><a href="/menu-qr-restaurant-tunisie">Menu QR pour restaurant</a><a href="/site-web-dentiste-tunisie">Site web pour dentiste</a></div>
+    <div><b>Nos offres</b><a href="/creation-site-web-tunisie">Création de site web</a><a href="/publicite-facebook-instagram-tunisie">Publicité Facebook et Instagram</a><a href="/gestion-reseaux-sociaux-tunisie">Gestion des réseaux sociaux</a><a href="/site-web-dentiste-tunisie">Site web pour dentiste</a></div>
     <div><b>Contact</b><a href="tel:+21626662150">26 662 150</a><a href="https://wa.me/21626662150" target="_blank" rel="noopener" aria-label="WhatsApp : 26 662 150"><svg class="sn wa" aria-hidden="true"><use href="/assets/reseaux-v1.svg#wa"/></svg><bdi dir="ltr">26 662 150</bdi></a><a href="#contact">Formulaire</a></div>
     <div><b>Réseaux</b><a href="https://www.facebook.com/profile.php?id=61593853583516" target="_blank" rel="noopener" aria-label="Facebook : DigiVizo Agency"><svg class="sn fb" aria-hidden="true"><use href="/assets/reseaux-v1.svg#fb"/></svg><bdi dir="ltr">DigiVizo Agency</bdi></a><a href="https://www.instagram.com/digivizoagency/" target="_blank" rel="noopener" aria-label="Instagram : @digivizoagency"><svg class="sn ig" aria-hidden="true"><use href="/assets/reseaux-v1.svg#ig"/></svg><bdi dir="ltr">@digivizoagency</bdi></a><a href="https://www.tiktok.com/@digivizoagency" target="_blank" rel="noopener" aria-label="TikTok : @digivizoagency"><svg class="sn tk" aria-hidden="true"><use href="/assets/reseaux-v1.svg#tk"/></svg><bdi dir="ltr">@digivizoagency</bdi></a></div>
   </div>
@@ -915,7 +861,7 @@ window.SUPABASE_CONFIG = {
     ['Données & intelligence de croissance','Décider avec des chiffres fiables, pas au hasard.',['Analyse marketing','Optimisation de la conversion','Tests A/B','Automatisation marketing','Intégration de l’IA'],'Des décisions plus rapides et un budget mieux investi.',['Tableau de bord','Plan de tests','Automatisations']]];
   var IN = [['Commerce & e-commerce','Publicités de reciblage, pages produit et suivi des ventes.'],['Santé & cliniques dentaires','Site d’information clair et demande de rendez-vous en ligne, sans publicité commerciale.'],['SaaS & technologie','Demandes de démonstration et contenus pédagogiques.'],['Immobilier','Publicités par zone, visites en vidéo courte et suivi des contacts.'],['Éducation','Campagnes d’inscription, webinaires et contenus rassurants pour les familles.'],['Hôtellerie & restauration','Contenus visuels, offres locales et réservations directes.'],['Services professionnels','Positionnement d’expert, contenus de confiance et prise de rendez-vous.'],['Startups','Lancement rapide, tests d’acquisition et croissance mesurée.']];
   var PR = [['Découvrir','Comprendre votre activité, votre public et votre marché.'],['Analyser','Étudier concurrents, opportunités et comportements clients.'],['Élaborer la stratégie','Construire une feuille de route de croissance mesurable.'],['Créer','Développer campagnes, contenus et expériences digitales.'],['Exécuter','Lancer et piloter les campagnes de performance.'],['Optimiser','Analyser, tester, améliorer et passer à l’échelle.']];
-  var WH = [['Un devis écrit avant de commencer','Contenu, délai et prix : tout est écrit. Aucun travail ne démarre sans votre accord.'],['Des prix visibles avant de nous écrire','Les 9 packs sont affichés sur cette page, avec ce qu’ils contiennent.'],['Votre budget publicitaire reste séparé','Ce que vous payez à Meta n’est pas mélangé à ce que vous nous payez.'],['Pas de fausse promesse','Personne ne peut garantir un nombre de clients. Nous vous montrons les chiffres, bons ou mauvais.'],['Un premier échange sans engagement','Vous posez vos questions, vous comparez, puis vous décidez.'],['Vos coordonnées restent chez nous','Elles servent à vous répondre. Nous ne les vendons pas.']];
+  var WH = [['Pensée stratégique','Chaque action part d’un objectif commercial clair.'],['Excellence créative','Des visuels et des messages qui se démarquent dans le fil.'],['Exécution orientée performance','Des campagnes pilotées pour des clients, pas pour des likes.'],['Flux de travail assistés par l’IA','Des outils d’IA pour gagner du temps, avec un expert aux commandes.'],['Reporting transparent','Vous savez où va votre budget et ce qu’il produit.'],['Résultats mesurables','Des indicateurs simples, suivis chaque mois.'],['Optimisation continue','On garde ce qui marche et on améliore le reste.']];
   var AR = [
     ['Comment choisir un budget publicitaire de départ','Marketing de performance',['Commencez par l’objectif : combien de clients voulez-vous, et combien pouvez-vous payer pour chacun ? Ce calcul donne un budget de test réaliste.','Testez deux ou trois publicités pendant deux à quatre semaines, gardez celle qui génère le plus de messages et réinvestissez dessus.']],
     ['Pourquoi votre fiche Google compte pour les clients locaux','SEO',['Quand une personne cherche un service près de chez elle, la fiche Google s’affiche avant votre site. Complétez horaires, téléphone, photos et catégories.','Répondez aux avis et publiez régulièrement : une fiche vivante inspire confiance.']],
@@ -988,8 +934,7 @@ window.SUPABASE_CONFIG = {
   document.addEventListener('langchange', function () { packs(pc); if (fam > -1) field(ps.selectedIndex); });
   $('il').innerHTML = IN.map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
   $('pg').innerHTML = PR.map(function (x) { return '<li><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>'; }).join('');
-  $('reelBtn').onclick = function () { var v = $('reel'); v.parentNode.classList.add('on'); v.controls = true; v.play(); v.focus(); };
-  $('wh').innerHTML = WH.map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
+  $('wh').innerHTML = WH.map(function (x) { return '<details><summary><h3>' + x[0] + '</h3></summary><p class="txt">' + x[1] + '</p></details>'; }).join('');
   $('cs').innerHTML = CS.map(function (c) { return '<article class="case"><h3>' + c[0] + '</h3><dl><dt>Le défi</dt><dd>' + c[1] + '</dd><dt>L’approche</dt><dd>' + c[2] + '</dd><dt>Les actions</dt><dd>' + c[3] + '</dd></dl></article>'; }).join('');
   var cat = 'Tous', CAT = ['Tous'].concat(AR.map(function (a) { return a[1]; }));
   $('cf').innerHTML = CAT.map(function (c) { return '<button type="button" aria-pressed="' + (c === cat) + '">' + c + '</button>'; }).join('');
